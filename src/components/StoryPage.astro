@@ -1,0 +1,371 @@
+---
+import { CEDAR_PATH, story, silverLinings } from '../data/story';
+
+interface Props {
+  id: string;
+  folio: number;
+  back?: boolean;
+}
+
+const { id, folio, back } = Astro.props;
+
+const WIKI = 'https://commons.wikimedia.org/wiki/Special:FilePath';
+
+const steps: Record<string, { label: string; photos: { src: string; alt: string }[]; text: string[]; video?: string }> = {
+  dubai: {
+    label: 'Step 1 - Dubai, UAE',
+    photos: [{ src: '/istyle-store.webp', alt: 'iStyle Apple Premium Reseller storefront' }],
+    text: [story.dubai],
+  },
+  beirut: {
+    label: 'Step 2 - Beirut, Lebanon',
+    photos: [{ src: `${WIKI}/Beirut_skyline,_Beirut,_Lebanon.jpg?width=1200`, alt: 'Beirut skyline, Lebanon' }],
+    text: [story.beirut],
+  },
+  cork: {
+    label: 'Step 3 - Cork, Ireland',
+    photos: [{ src: '/apple-cork-ireland.webp', alt: 'Apple office floor in Cork, Ireland' }],
+    text: [story.cork],
+  },
+  beirutAgain: {
+    label: 'Step 4 - Beirut, Lebanon (Again)',
+    photos: [{ src: `${WIKI}/Port_of_Beirut_explosion_aftermath_4_August_2020.jpg?width=1200`, alt: 'Aftermath of the Beirut port explosion, August 2020' }],
+    text: [story.beirutAgain],
+    video: 'https://www.youtube.com/watch?v=wlk_NLJO3lM',
+  },
+  serbia: {
+    label: 'Step 5 - Serbia',
+    photos: [{ src: `${WIKI}/Petrovaradin_Fortress,_Novi_Sad,_Serbia_14.09.2016.jpg?width=1200`, alt: 'Petrovaradin Fortress overlooking Novi Sad, Serbia' }],
+    text: [story.serbia],
+  },
+  thessaloniki: {
+    label: 'Step 6 - Thessaloniki, Greece',
+    photos: [
+      { src: '/thessaloniki-black-pearl.webp', alt: 'The Black Pearl pirate ship at the Thessaloniki harbor' },
+      { src: '/teleperformance-greece.webp', alt: 'Teleperformance Greece office' },
+    ],
+    text: [story.thessaloniki, story.thessalonikiLesson],
+  },
+};
+
+// Positions match public/map-journey.svg (Natural Earth data, conic projection).
+const cities = {
+  Dubai: { x: 330, y: 164, dx: 0, dy: 19, anchor: 'middle' },
+  Beirut: { x: 201.6, y: 137.6, dx: 10, dy: 10, anchor: 'start' },
+  Cork: { x: 0, y: 0, dx: -2, dy: 19, anchor: 'middle' },
+  Serbia: { x: 116, y: 67, dx: -9, dy: -3, anchor: 'end' },
+  Thessaloniki: { x: 131, y: 98, dx: 0, dy: 17, anchor: 'middle' },
+};
+const legs = ([
+  ['Dubai', 'Beirut', 0.22],
+  ['Beirut', 'Cork', 0.3],
+  ['Beirut', 'Serbia', -0.22],
+  ['Serbia', 'Thessaloniki', 0.35],
+  ['Thessaloniki', 'Beirut', 0.2],
+] as const).map(([from, to, bow]) => {
+  const a = cities[from];
+  const b = cities[to];
+  const cx = (a.x + b.x) / 2 + (b.y - a.y) * bow;
+  const cy = (a.y + b.y) / 2 - (b.x - a.x) * bow;
+  return `M${a.x} ${a.y}Q${cx} ${cy} ${b.x} ${b.y}`;
+});
+
+const coins = [
+  { sign: '$', x: 45, y: 22.6, r: 2.3 },
+  { sign: '€', x: 45, y: 29, r: 3 },
+  { sign: '€', x: 38.6, y: 33.6, r: 2.6 },
+  { sign: '$', x: 51.4, y: 33.6, r: 2.6 },
+];
+
+const step = steps[id];
+---
+
+<div class:list={['page', `page-${id}`, back && 'verso']}>
+  {step && (
+    <>
+      <div class="photos">{step.photos.map((photo) => <img {...photo} loading="lazy" />)}</div>
+      <h3>{step.label}</h3>
+      {step.text.map((text) => <p set:html={text} />)}
+      {step.video && (
+        <a class="video" href={step.video} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Watch: Life in Lebanon
+        </a>
+      )}
+    </>
+  )}
+
+  {id === 'intro' && (
+    <>
+      <div class="map">
+        <svg viewBox="-34 -42 392 245" role="img" aria-label="Map of the journey: Dubai, Beirut, Cork, Beirut, Serbia, Thessaloniki and back to Beirut">
+          <image href="/map-journey.svg" x="-120" y="-260" width="570" height="684"/>
+          <text class="sea" x="84" y="147">Mediterranean Sea</text>
+          <text class="sea" x="187" y="80" text-anchor="middle">Black Sea</text>
+          {legs.map((d) => <path class="route" d={d}/>)}
+          {Object.entries(cities).map(([name, { x, y, dx, dy, anchor }]) => (
+            <g transform={`translate(${x} ${y})`}>
+              <circle class="stop" r="3.4"/>
+              <text x={dx} y={dy} text-anchor={anchor}>{name}</text>
+            </g>
+          ))}
+          <g class="compass" transform="translate(326 -8)"><circle r="13"/><path d="M0-19L3.2-3.2 0 0-3.2-3.2zM0 19L3.2 3.2 0 0-3.2 3.2zM-19 0L-3.2-3.2 0 0-3.2 3.2zM19 0L3.2-3.2 0 0 3.2 3.2z"/><text y="-22" text-anchor="middle">N</text></g>
+        </svg>
+      </div>
+      <p class="lead" set:html={story.intro} />
+    </>
+  )}
+
+  {id === 'nextLeg' && (
+    <>
+      <div class="map">
+        <svg viewBox="0 0 380 290" role="img" aria-label="Map of Greece with a pin on Thessaloniki">
+          <image href="/map-thessaloniki.svg" x="-140" y="-240" width="660" height="842"/>
+          <text class="country" x="112" y="178" text-anchor="middle">Greece</text>
+          <text class="sea" x="272" y="200" text-anchor="middle">Aegean Sea</text>
+          <g transform="translate(172 104)">
+            <circle class="halo" r="13"/>
+            <g transform="scale(1.9)"><path class="pin" d="M0 0C-1-5-6-7.5-6-13A6 6 0 0 1 6-13C6-7.5 1-5 0 0zM0-15.3a2.3 2.3 0 1 0 0 4.6a2.3 2.3 0 1 0 0-4.6z"/></g>
+            <text class="place" x="18" y="-16">Thessaloniki</text>
+          </g>
+          <g class="compass" transform="translate(22 246)"><circle r="13"/><path d="M0-19L3.2-3.2 0 0-3.2-3.2zM0 19L3.2 3.2 0 0-3.2 3.2zM-19 0L-3.2-3.2 0 0-3.2 3.2zM19 0L3.2-3.2 0 0 3.2 3.2z"/><text y="-22" text-anchor="middle">N</text></g>
+        </svg>
+      </div>
+      <h3>The Next Leg</h3>
+      <p set:html={story.nextLeg} />
+      <blockquote set:html={story.motto} />
+    </>
+  )}
+
+  {id === 'why' && (
+    <>
+      <h3>Why Back to Lebanon?</h3>
+      <div class="flag-stage"><canvas data-flag="/lebanon-flag.webp" aria-hidden="true"></canvas></div>
+      <p class="lead" set:html={story.whyBack} />
+      <p class="lead" set:html={story.whyBackLesson} />
+    </>
+  )}
+
+  {id === 'linings' && (
+    <>
+      <ul class="linings">
+        {silverLinings.map(({ title, text, icon }) => (
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
+            <div><h4>{title}</h4><p>{text}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p set:html={story.whyBackClosing} />
+      <div class="home">
+        <canvas data-flag="/lebanon-flag-intact.webp" aria-hidden="true"></canvas>
+        <div>
+          <p><strong>And really, it comes down to this: it's home.</strong></p>
+          <p>Nowhere else will ever replace it. That's why I'm back.</p>
+        </div>
+      </div>
+    </>
+  )}
+
+  {id === 'support' && (
+    <>
+      <div class="plate">
+        <svg viewBox="28 12 34 36" aria-hidden="true">
+          <defs>
+            <linearGradient id="cedar" x2="0" y2="1"><stop stop-color="#c9bdff"/><stop offset="1" stop-color="#6f5cdc"/></linearGradient>
+            <linearGradient id="coin" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#f2bf4b"/><stop offset="1" stop-color="#b97a1b"/></linearGradient>
+          </defs>
+          <path fill="url(#cedar)" d={CEDAR_PATH}/>
+          {coins.map(({ sign, x, y, r }) => (
+            <g transform={`translate(${x} ${y}) scale(${r})`}>
+              <circle cy=".12" r="1.04" fill="#1b1440" opacity=".45"/>
+              <circle r="1" fill="url(#coin)"/>
+              <circle r=".8" fill="none" stroke="#8a5710" stroke-width=".07"/>
+              <text y=".44" font-size="1.25" text-anchor="middle">{sign}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <h3>Help Me Build On This</h3>
+      <p class="lead" set:html={story.support} />
+      <div class="actions">
+        <a href="https://fundrazr.com/XeroLinux?ref=ab_01724zJlu5f01724zJlu5f" target="_blank" rel="noopener noreferrer">Support on Fundrazr</a>
+        <a href="https://ko-fi.com/XeroLinux" target="_blank" rel="noopener noreferrer">Support on Ko-Fi</a>
+      </div>
+    </>
+  )}
+
+  {id === 'thanks' && (
+    <>
+      <div class="plate"><img src="/logo.png" alt="" loading="lazy" /></div>
+      <h3>Thank You!</h3>
+      <p class="lead" set:html={story.thanks} />
+      <p class="continued">To be continued...</p>
+    </>
+  )}
+  <span class="folio">{folio}</span>
+</div>
+
+<style>
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .85em;
+    padding: 1.7em 2em 2.9em;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .12) 4%, transparent 11%),
+      radial-gradient(120% 90% at 70% 10%, rgba(124, 106, 239, .13), transparent 60%),
+      var(--paper);
+    border-radius: 0 .3em .3em 0;
+  }
+  .page.verso {
+    background:
+      linear-gradient(270deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .12) 4%, transparent 11%),
+      radial-gradient(120% 90% at 30% 10%, rgba(124, 106, 239, .13), transparent 60%),
+      var(--paper);
+    border-radius: .3em 0 0 .3em;
+  }
+
+  .page p { margin: 0; hyphens: auto; text-wrap: pretty; }
+  .page .lead { font-size: 1.14em; line-height: 1.7; }
+  .page h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: .9em;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-accent-light);
+  }
+  .folio {
+    position: absolute;
+    bottom: 1em;
+    left: 50%;
+    translate: -50%;
+    font-family: var(--font-mono);
+    font-size: .75em;
+    color: var(--color-text-muted);
+  }
+
+  .photos { flex: 1; min-height: 0; display: flex; gap: .6em; }
+  .photos img {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+    border-radius: .4em;
+    border: 1px solid var(--color-border-accent);
+  }
+  .video {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    padding: .3em 1em;
+    font-size: .9em;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-accent);
+    border-radius: 2em;
+    transition: background .2s;
+  }
+  .video:hover { background: var(--color-accent-dim); }
+  .video svg { width: 1.1em; color: var(--color-accent-light); }
+
+  .map {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border-accent);
+    border-radius: .4em;
+    background: #12152b;
+  }
+  /* The drawn map is larger than the viewBox, so it bleeds to the frame at any page shape. */
+  .map svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .map text {
+    font: 600 12px var(--font-body);
+    fill: #fff;
+    stroke: #14122b;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  .map .sea { font: italic 400 10px var(--font-body); letter-spacing: .08em; fill: #9aa3d8; stroke: none; }
+  .map .country { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; }
+  .map .place { font-size: 17px; }
+  .route { fill: none; stroke: #ffd479; stroke-width: 1.7; stroke-linecap: round; }
+  .stop { fill: #fff; stroke: #14122b; stroke-width: 1.4; }
+  .halo { fill: rgba(255, 212, 121, .28); }
+  .pin { fill: #ffd479; fill-rule: evenodd; stroke: #14122b; stroke-width: .7; }
+  .compass circle { fill: rgba(18, 21, 43, .55); stroke: #cfc5ff; stroke-width: .8; }
+  .compass path { fill: #cfc5ff; }
+  .map .compass text { font-size: 9px; fill: #cfc5ff; stroke: none; }
+
+  .page-intro .lead::first-letter {
+    float: left;
+    margin: .06em .12em 0 0;
+    font: 700 3.3em/.8 var(--font-heading);
+    color: var(--color-accent-light);
+  }
+  blockquote {
+    margin: 0;
+    padding: .7em 1em;
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-accent-dim);
+    font-size: 1.14em;
+    font-style: italic;
+    color: var(--color-text-primary);
+  }
+
+  .flag-stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+  .flag-stage canvas { width: min(92cqw, 118cqh); aspect-ratio: 5 / 4; }
+
+  .linings { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .45em; margin: 0; padding: 0; list-style: none; }
+  .linings li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: .9em;
+    padding: .1em 1em;
+    border: 1px solid var(--color-border-accent);
+    border-radius: .6em;
+    background: var(--color-accent-dim);
+  }
+  .linings svg { flex: none; width: 1.5em; color: var(--color-accent-light); }
+  .linings h4 { margin: 0; font-size: .95em; font-weight: 600; line-height: 1.4; text-align: left; color: var(--color-text-primary); }
+  .linings p { font-size: .84em; line-height: 1.4; }
+  .linings ~ p { font-size: .95em; }
+  .home { font-size: .9em; text-align: left; display: flex; align-items: center; gap: 1em; padding-left: 1em; border-left: 2px solid var(--color-accent); }
+  .home canvas { flex: none; width: 4em; height: 3.2em; }
+  .home strong { color: var(--color-text-primary); }
+
+  .plate {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border-accent);
+    border-radius: .4em;
+    background: radial-gradient(circle, rgba(165, 148, 255, .6), transparent 68%), #14172a;
+    grid-template-rows: 100%;
+  }
+  .plate svg { width: 88%; height: 88%; min-height: 0; }
+  .plate img { width: 70%; height: 70%; min-height: 0; object-fit: contain; }
+  .plate text { font-family: var(--font-body); font-weight: 700; fill: #6b4109; }
+  .actions { display: flex; gap: .8em; }
+  .actions a {
+    flex: 1;
+    padding: .7em 0;
+    text-align: center;
+    font-weight: 500;
+    color: #fff;
+    background: var(--color-accent-dark);
+    border-radius: .5em;
+    transition: background .2s;
+  }
+  .actions a:hover { background: var(--color-accent); }
+  .page .continued { font-family: var(--font-heading); color: var(--color-accent-light); text-align: right; }
+</style>

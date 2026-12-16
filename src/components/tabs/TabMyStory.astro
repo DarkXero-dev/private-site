@@ -1,50 +1,16 @@
 ---
-// My Story tab — personal narrative
-const silverLinings = [
-  {
-    title: 'Bad Internet?',
-    text: "Less time stuck behind the PC, more time outside touching grass and actually living.",
-    icon: 'M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01',
-  },
-  {
-    title: 'No power?',
-    text: "The generator runs the important stuff. You quickly learn how little you really need.",
-    icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z',
-  },
-  {
-    title: 'Fewer conveniences?',
-    text: "Modern society got us too hooked on tech. Being out in nature feels far more alive.",
-    icon: 'M12 22v-7M12 15l-7 0 4-5H6l6-8 6 8h-3l4 5z',
-  },
-  {
-    title: 'War?',
-    text: "Not easy to explain, but I'm blessed to have family abroad, so I can go lay low there until it all blows over.",
-    icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
-  },
-  {
-    title: 'No job?',
-    text: "Not ideal, I know, but it's not forever either. With enough effort and patience, I'll land one in due time.",
-    icon: 'M4 7h16a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2',
-  },
-];
+import StoryBook from '../StoryBook.astro';
+import { story, silverLinings } from '../../data/story';
 ---
 
-<div class="max-w-4xl mx-auto space-y-8">
+<StoryBook />
+
+<div class="story-flow max-w-4xl mx-auto space-y-8">
   <h2 class="font-[family-name:var(--font-heading)] text-lg text-[var(--color-accent)]">My Story</h2>
 
   <!-- Intro -->
   <div class="info-card p-5">
-    <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-      Every good story needs a few plot twists. Mine took me through
-      <strong class="text-[var(--color-text-primary)]">Dubai</strong>,
-      <strong class="text-[var(--color-text-primary)]">Lebanon</strong>,
-      <strong class="text-[var(--color-text-primary)]">Ireland</strong>,
-      <strong class="text-[var(--color-text-primary)]">Serbia</strong>,
-      <strong class="text-[var(--color-text-primary)]">Thessaloniki, Greece</strong>, and now back to
-      <strong class="text-[var(--color-text-primary)]">Lebanon</strong> - through collapses, close calls, and
-      more restarts than I can count. This is that journey so far, and the next chapter is still being
-      written.
-    </p>
+    <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.intro} />
   </div>
 
   <!-- Roadmap: The Journey -->
@@ -57,18 +23,12 @@ const silverLinings = [
     <div class="info-card p-5 space-y-4">
       <p class="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest">Step 1 - Dubai, UAE</p>
       <div class="rounded-lg overflow-hidden">
-        <img src="/istyle-store.jpg"
+        <img src="/istyle-store.webp"
              alt="iStyle Apple Premium Reseller storefront"
              class="w-full h-auto"
              loading="lazy" />
       </div>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        Every adventure needs an origin story. Mine starts in
-        <strong class="text-[var(--color-text-primary)]">Dubai, UAE</strong>, where I spent three years
-        working at <strong class="text-[var(--color-text-primary)]">iStyle</strong>, an Apple Premium
-        Reseller - getting hands-on with tech, dealing with customers day in day out, and learning the
-        ropes of an industry I'd stay close to for years to come.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.dubai} />
     </div>
 
     <!-- Step 2: Lebanon (brief stop) -->
@@ -80,28 +40,19 @@ const silverLinings = [
              class="w-full h-auto"
              loading="lazy" />
       </div>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        After Dubai I moved to <strong class="text-[var(--color-text-primary)]">iStyle Lebanon</strong>,
-        giving Lebanon a shot - it failed miserably, and that's when the next leg of the adventure kicked
-        off: <strong class="text-[var(--color-text-primary)]">Ireland</strong>.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.beirut} />
     </div>
 
     <!-- Step 3: Ireland -->
     <div class="info-card p-5 space-y-4">
       <p class="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest">Step 3 - Cork, Ireland</p>
       <div class="rounded-lg overflow-hidden">
-        <img src="/apple-cork-ireland.jpg"
+        <img src="/apple-cork-ireland.webp"
              alt="Apple office floor in Cork, Ireland"
              class="w-full h-auto"
              loading="lazy" />
       </div>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        From there I set off for <strong class="text-[var(--color-text-primary)]">Apple</strong> in
-        <strong class="text-[var(--color-text-primary)]">Cork, Ireland</strong> - the dream on paper, a
-        brutal test in practice. Then <strong class="text-[var(--color-text-primary)]">COVID-19</strong> hit,
-        and with family back home in Lebanon, I made the call to leave and come home worn out but not done.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.cork} />
     </div>
 
     <!-- Step 4: Lebanon again (hardship) -->
@@ -113,15 +64,7 @@ const silverLinings = [
              class="w-full h-auto"
              loading="lazy" />
       </div>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        What came next read like a survival arc: an <strong class="text-[var(--color-text-primary)]">economic
-        collapse</strong> that wiped out over <strong class="text-[var(--color-text-primary)]">90% of the
-        currency's value</strong>, salaries turned to dust overnight, and <strong class="text-[var(--color-text-primary)]">war</strong> -
-        more than once. On <strong class="text-[var(--color-text-primary)]">August 4, 2020</strong>, I was on
-        the phone with my father when the Beirut port explosion tore through the city - I heard it live.
-        Years later, war found us again, closer and louder each time. Blackouts, food scarcity, a country in
-        freefall - I lived through all of it and kept moving.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.beirutAgain} />
       <div class="flex flex-wrap items-center justify-center gap-3">
         <a href="https://www.youtube.com/watch?v=wlk_NLJO3lM" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 rounded-lg overflow-hidden border border-[var(--color-accent-dim)] hover:border-[var(--color-accent)] transition-colors">
@@ -141,12 +84,7 @@ const silverLinings = [
              class="w-full h-auto"
              loading="lazy" />
       </div>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        Then the <strong class="text-[var(--color-text-primary)]">Linux community</strong> stepped in, and
-        their generosity became the bridge that got me out and into
-        <strong class="text-[var(--color-text-primary)]">Serbia</strong>, buying me the time and stability
-        to plan the next leg.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.serbia} />
     </div>
 
     <!-- Step 6: Thessaloniki -->
@@ -154,31 +92,20 @@ const silverLinings = [
       <p class="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest">Step 6 - Thessaloniki, Greece</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="rounded-lg overflow-hidden">
-          <img src="/thessaloniki-black-pearl.jpg"
+          <img src="/thessaloniki-black-pearl.webp"
                alt="The Black Pearl pirate ship at the Thessaloniki harbor"
                class="w-full h-full object-cover"
                loading="lazy" />
         </div>
         <div class="rounded-lg overflow-hidden">
-          <img src="/teleperformance-greece.jpg"
+          <img src="/teleperformance-greece.webp"
                alt="Teleperformance Greece office"
                class="w-full h-full object-cover"
                loading="lazy" />
         </div>
       </div>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        The search finally paid off: a job offer from
-        <strong class="text-[var(--color-text-primary)]">Teleperformance</strong>, one of the world's largest
-        customer experience and BPO companies, landed me in
-        <strong class="text-[var(--color-text-primary)]">Thessaloniki, Greece</strong>, and I got my own
-        rented apartment there - first real foothold in ages. New city, new country, new page.
-      </p>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        The job chapter is now closed. It didn't work out, but it taught me something I needed to learn the
-        hard way: <strong class="text-[var(--color-text-primary)]">desk jobs are not for me</strong>. Being
-        chained to a desk wore down my mental well-being in ways I couldn't ignore. Quest complete, lesson
-        earned, and no regrets - on to the next step, whatever it turns out to be.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.thessaloniki} />
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.thessalonikiLesson} />
     </div>
   </div>
 
@@ -188,17 +115,8 @@ const silverLinings = [
       The Next Leg
     </h3>
     <div class="info-card p-5 space-y-4">
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        The map is blank from here, and that's fine. The next step is about finding work that fits how I'm
-        wired - something that keeps me moving and keeps my head in a good place, not just a paycheck. And
-        through it all,
-        <a href="https://xerolinux.xyz" target="_blank" rel="noopener noreferrer"
-           class="text-[var(--color-accent)] hover:text-[var(--color-accent-light)] transition-colors hover:underline">XeroLinux</a>
-        keeps moving - wherever the road goes next, it comes with me.
-      </p>
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed italic">
-        Do or do not. There is no try.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.nextLeg} />
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed italic" set:html={story.motto} />
     </div>
   </div>
 
@@ -210,15 +128,8 @@ const silverLinings = [
     <div class="info-card p-5 space-y-5 hyphens-auto">
       <div class="flex flex-col-reverse sm:flex-row items-center gap-6">
         <div class="flex-1 space-y-5">
-          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-            I've tried to settle in a few corners of the world by now, and it always ends the same way. No matter
-            how hard I try to build a life away from home, I always come back.
-          </p>
-          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-            Lebanon has its problems, and I won't pretend otherwise. But living with them taught me something:
-            <strong class="text-[var(--color-text-primary)]">there's some good hiding in almost every bad situation</strong>,
-            if you bother to look for it.
-          </p>
+          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBack} />
+          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBackLesson} />
         </div>
         <canvas data-flag="/lebanon-flag.webp" class="flag shrink-0" aria-hidden="true"></canvas>
       </div>
@@ -235,10 +146,7 @@ const silverLinings = [
         ))}
       </div>
 
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        I could go on, but you get the idea. I'm done staring at the empty half of the glass. The bad stuff is
-        still there, I just don't give it all my attention anymore, and life hurts a lot less that way. Not everyone will see it this way, and that's okay. It's just how I feel.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBackClosing} />
 
       <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1 flex items-center gap-4">
         <canvas data-flag="/lebanon-flag-intact.webp" class="flag flag-small shrink-0" aria-hidden="true"></canvas>
@@ -256,13 +164,7 @@ const silverLinings = [
       Help Me Build On This
     </h3>
     <div class="info-card p-5 space-y-4">
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        If you want to help fuel the next leg of this journey, you can support me monthly on either
-        <strong class="text-[var(--color-text-primary)]">Fundrazr</strong> or
-        <strong class="text-[var(--color-text-primary)]">Ko-Fi</strong>.
-        This isn't about survival anymore - it's about building something solid, and every bit of support
-        pushes the story forward.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.support} />
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a href="https://fundrazr.com/XeroLinux?ref=ab_01724zJlu5f01724zJlu5f" target="_blank" rel="noopener noreferrer"
            class="inline-flex w-56 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[var(--color-accent-dark)] hover:bg-[var(--color-accent)] transition-colors rounded-lg shadow-lg shadow-[var(--color-accent-dim)]">
@@ -284,11 +186,7 @@ const silverLinings = [
       Thank You!
     </h3>
     <div class="info-card p-5 space-y-4">
-      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-        To everyone who's helped along the way, whether with money, a share, or just a kind word - thank
-        you. This road's been long, and none of it would've been possible without people showing up for
-        me. Here's to the next chapter of the adventure.
-      </p>
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.thanks} />
     </div>
   </div>
 
@@ -306,55 +204,81 @@ const silverLinings = [
 </style>
 
 <script>
-  const BASE_W = 200;
-  const TOP = 11;
-  const CLOTH_H = 133;
+  // The cloth hangs 133 units tall, 11 down from the top, on a canvas 200 units wide.
+  const VERTEX = 'attribute vec2 p; varying vec2 uv; void main() { uv = vec2(1.0 + p.x, 1.0 - p.y) * 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
+  const FRAGMENT = `
+    precision highp float;
+    varying vec2 uv;
+    uniform sampler2D cloth;
+    uniform vec2 phase;
+    uniform float tall;
+    float wave(float u) {
+      return (0.3 + 0.7 * u) * (7.0 * sin(8.5 * u - phase.x) + 2.2 * sin(17.0 * u - phase.y)) + 5.0 * u * u;
+    }
+    void main() {
+      float v = (uv.y * tall - 11.0 - wave(uv.x)) / 133.0;
+      if (v < 0.0 || v > 1.0) discard;
+      vec4 c = texture2D(cloth, vec2(uv.x, v));
+      float slope = (wave(uv.x + 0.01) - wave(uv.x)) / 0.7;
+      c.rgb *= 1.0 - clamp(slope * 0.5, 0.0, 0.55);
+      c.rgb = mix(c.rgb, vec3(1.0, 0.957, 0.882) * c.a, clamp(-slope * 0.16, 0.0, 0.18));
+      gl_FragColor = c;
+    }`;
 
   function waveFlag(canvas: HTMLCanvasElement) {
-    const ctx = canvas.getContext('2d')!;
+    const gl = canvas.getContext('webgl');
+    if (!gl) return;
     const cloth = new Image();
 
-    function draw(ms: number) {
-      const dpr = window.devicePixelRatio || 1;
+    const program = gl.createProgram()!;
+    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const corner = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(corner);
+    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+    const phase = gl.getUniformLocation(program, 'phase');
+    const tall = gl.getUniformLocation(program, 'tall');
+
+    let time = 0;
+    let before = 0;
+    let frame = 0;
+
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(canvas.clientWidth * dpr);
       const h = Math.round(canvas.clientHeight * dpr);
-      if (canvas.width !== w || canvas.height !== h) {
+      const resized = canvas.width !== w || canvas.height !== h;
+      const step = Math.min(now - before, 50) / 1000;
+      before = now;
+      // Pages of the book that aren't open are inert; their flag holds still until they are.
+      if (!w || (!resized && canvas.closest('[inert]'))) return;
+      if (resized) {
         canvas.width = w;
         canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform1f(tall, (200 * h) / w);
       }
-      ctx.clearRect(0, 0, w, h);
-
-      const t = ms / 1000;
-      const scale = w / BASE_W;
-      const wave = (u: number) =>
-        (0.3 + 0.7 * u) * (7 * Math.sin(8.5 * u - 4.6 * t) + 2.2 * Math.sin(17 * u - 7.3 * t + 1)) + 5 * u * u;
-
-      ctx.globalCompositeOperation = 'source-over';
-      for (let i = 0; i < w; i++) {
-        const u = i / w;
-        ctx.drawImage(cloth, u * cloth.width, 0, cloth.width / w, cloth.height,
-          i, (TOP + wave(u)) * scale, 1, CLOTH_H * scale);
-      }
-
-      // source-atop keeps the fold shading off the holes and torn edges
-      ctx.globalCompositeOperation = 'source-atop';
-      for (let i = 0; i < w; i++) {
-        const u = i / w;
-        const slope = (wave(u + 0.01) - wave(u)) / 0.01 / 70;
-        ctx.fillStyle = slope > 0
-          ? `rgba(0, 0, 0, ${Math.min(slope * 0.5, 0.55)})`
-          : `rgba(255, 244, 225, ${Math.min(-slope * 0.16, 0.18)})`;
-        ctx.fillRect(i, 0, 1, h);
-      }
-    }
-
-    let frame = 0;
-    const loop = (ms: number) => {
-      draw(ms);
-      frame = requestAnimationFrame(loop);
+      time += step;
+      gl.uniform2f(phase, (4.6 * time) % (2 * Math.PI), (7.3 * time - 1) % (2 * Math.PI));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
     cloth.onload = () => {
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cloth);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       new IntersectionObserver(([entry]) => {
         cancelAnimationFrame(frame);
         if (entry.isIntersecting) frame = requestAnimationFrame(loop);

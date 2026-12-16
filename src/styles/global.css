@@ -55,13 +55,13 @@ body {
   color: var(--color-bg-body);
 }
 
-/* ─── Background: gradient.jpg with subtle animation ─── */
+/* ─── Background: gradient.webp with subtle animation ─── */
 .bg-gradient {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url('/gradient.jpg') center/cover no-repeat;
+  background: url('/gradient.webp') center/cover no-repeat;
   animation: bg-drift 30s ease-in-out infinite alternate;
 }
 
@@ -144,6 +144,11 @@ body {
   .terminal-separator {
     display: none !important;
   }
+}
+
+/* All six tabs fit beside the sidebar on upright tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tab-btn { padding-inline: 0.38rem; }
 }
 
 /* ─── Tab Content ─── */

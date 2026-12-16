@@ -1,0 +1,793 @@
+---
+import StoryPage from './StoryPage.astro';
+
+// Reading order after the cover; pairs (0,1), (2,3)... are the spreads.
+const pages = [
+  'intro', 'dubai',
+  'beirut', 'cork',
+  'beirutAgain', 'serbia',
+  'thessaloniki', 'nextLeg',
+  'why', 'linings',
+  'support', 'thanks',
+] as const;
+
+const sheets = Array.from({ length: pages.length / 2 - 1 }, (_, i) => ({
+  front: pages[i * 2 + 1],
+  back: pages[i * 2 + 2],
+  folio: i * 2 + 2,
+}));
+
+// On phones and upright tablets every page, plus the contents, gets its own sheet.
+const spares = pages.length - sheets.length;
+
+const contents = [
+  {
+    heading: 'The Journey',
+    chapters: [
+      { mark: 'I', label: 'Dubai, UAE', page: 2 },
+      { mark: 'II', label: 'Beirut, Lebanon', page: 3 },
+      { mark: 'III', label: 'Cork, Ireland', page: 4 },
+      { mark: 'IV', label: 'Beirut, Lebanon (Again)', page: 5 },
+      { mark: 'V', label: 'Serbia', page: 6 },
+      { mark: 'VI', label: 'Thessaloniki, Greece', page: 7 },
+    ],
+  },
+  {
+    heading: "What's Next",
+    chapters: [
+      { mark: 'VII', label: 'The Next Leg', page: 8 },
+      { mark: 'VIII', label: 'Why Back to Lebanon?', page: 9 },
+      { mark: 'IX', label: 'Help Me Build On This', page: 11 },
+      { mark: 'X', label: 'Thank You!', page: 12 },
+    ],
+  },
+];
+
+// Circuit traces for one side of the chip, repeated around the cover medallion.
+const traces = [
+  { d: 'M0-78V-172', x: 0, y: -172 },
+  { d: 'M-24-76V-104L-52-132V-158', x: -52, y: -158 },
+  { d: 'M24-76V-104L52-132V-158', x: 52, y: -158 },
+  { d: 'M-46-66V-82L-96-132V-176', x: -96, y: -176 },
+  { d: 'M46-66V-82L96-132V-176', x: 96, y: -176 },
+];
+---
+
+<section class="stage" aria-label="My Story, as a book">
+  <div class="book" data-at="0">
+    <nav class="contents" aria-label="Chapters">
+      <h3>Contents</h3>
+      {contents.map(({ heading, chapters }) => (
+        <>
+          <h4>{heading}</h4>
+          <ol style={`flex-grow:${chapters.length}`}>
+            {chapters.map(({ mark, label, page }) => (
+              <li>
+                <button type="button" data-page={page}>
+                  <span class="mark">{mark}</span><span>{label}</span><i></i><span class="number">{page}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
+    </nav>
+
+    <div class="board"><div class="block"><StoryPage id="thanks" folio={pages.length} /></div></div>
+
+    {sheets.map(({ front, back, folio }) => (
+      <div class="sheet">
+        <div class="front"><StoryPage id={front} folio={folio} /></div>
+        <div class="cast"><i></i></div>
+        <div class="back"><div class="lift"></div><div class="flap"><StoryPage id={back} folio={folio + 1} back /><i></i></div></div>
+      </div>
+    ))}
+
+    {Array.from({ length: spares }, () => (
+      <div class="sheet spare">
+        <div class="front"></div>
+        <div class="cast"><i></i></div>
+        <div class="back"><div class="lift"></div><div class="flap"><i></i></div></div>
+      </div>
+    ))}
+
+    <div class="cover">
+      <button type="button" class="outside" aria-label="Open the book">
+        <span class="frame">
+          <span class="title">My Story</span>
+          <svg class="medallion" viewBox="-200 -184 400 368" aria-hidden="true">
+            <defs>
+              <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="-180" y1="-180" x2="180" y2="180">
+                <stop stop-color="#f3ecff"/><stop offset=".3" stop-color="#9d8bea"/><stop offset=".5" stop-color="#f3ecff"/><stop offset=".72" stop-color="#8b78e0"/><stop offset="1" stop-color="#e6dcff"/>
+              </linearGradient>
+              <radialGradient id="disc"><stop stop-color="#cfc3ff"/><stop offset=".75" stop-color="#8e7ce6"/><stop offset="1" stop-color="#5d4bb5"/></radialGradient>
+            </defs>
+            <g fill="none" stroke="url(#foil)" stroke-width="2.2" stroke-linejoin="round">
+              {[0, 90, 180, 270].map((angle) => (
+                <g transform={`rotate(${angle})`}>
+                  {traces.map(({ d, x, y }) => <><path d={d}/><circle cx={x} cy={y - 4} r="4"/></>)}
+                </g>
+              ))}
+              <circle r="92" fill="#17122f"/>
+              <circle r="84" fill="url(#disc)" stroke-width="3"/>
+            </g>
+            <image href="/logo.png" x="-55" y="-55" width="110" height="110"/>
+          </svg>
+          <span class="sub">Collapses, close calls, and more restarts than I can count</span>
+          <span class="author">Steve (A.K.A DarkXero)</span>
+          <span class="hint">Tap to open</span>
+        </span>
+      </button>
+      <div class="inside"><div class="block"><StoryPage id="intro" folio={1} back /></div></div>
+    </div>
+
+    <button type="button" class="corner prev" data-turn="-1" aria-label="Previous page"></button>
+    <button type="button" class="corner next" data-turn="1" aria-label="Next page"></button>
+  </div>
+</section>
+
+<dialog class="theatre" aria-label="Video"><button type="button">Close</button></dialog>
+
+<style>
+  .stage { display: none; }
+
+  /* Older browsers and phones on their side keep the plain scrolling page. */
+  @supports (container-type: size) and (height: 100dvh) {
+    @media (min-height: 440px) {
+      .stage { display: grid; align-content: center; height: 100%; container-type: size; }
+      :global(.story-flow) { display: none; }
+      :global(#panel-mystory) { height: 100%; }
+
+      /* The book always fits the window, so nothing on this tab scrolls. */
+      :global(html:has(#panel-mystory.active)), :global(body:has(#panel-mystory.active)) {
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      :global(.site-shell:has(#panel-mystory.active)) { height: 100dvh; min-height: 0; }
+      :global(.tab-content-area:has(> #panel-mystory.active)) {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        min-height: 0;
+        padding: 1.25rem;
+        overflow: visible;
+      }
+    }
+    @media (max-width: 767px) and (min-height: 440px) {
+      :global(.site-shell:has(#panel-mystory.active) > :first-child),
+      :global(.site-shell:has(#panel-mystory.active) footer) { display: none; }
+      :global(.site-shell:has(#panel-mystory.active) > :last-child) { min-height: 0; }
+      :global(.tab-content-area:has(> #panel-mystory.active)) { padding: .5rem; }
+      :global(.site-shell:has(#panel-mystory.active) .top-nav) { flex-wrap: nowrap; justify-content: space-between; padding: 0 .25rem; }
+      :global(.site-shell:has(#panel-mystory.active) .tab-btn) { padding: .7rem .4rem; font-size: clamp(.66rem, 3.2vw, .8rem); letter-spacing: 0; }
+    }
+  }
+
+  .book {
+    --paper: #1b1f33;
+    --leather:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.5'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23l)'/%3E%3C/svg%3E") 0 0 / 240px,
+      linear-gradient(135deg, #43367f, #251c50 55%, #1a1440);
+    position: relative;
+    width: 100%;
+    max-width: 190cqh;
+    height: min(100cqh, 75cqw);
+    margin: 0 auto;
+    font-size: min(1.62cqw, 2.3cqh);
+    touch-action: pinch-zoom;
+    line-height: 1.6;
+    perspective: 220em;
+    color: var(--color-text-secondary);
+  }
+
+  .hint { display: none; }
+
+  .board, .cover {
+    position: absolute;
+    inset: 0 0 0 50%;
+  }
+  .board, .outside, .inside {
+    background: var(--leather);
+    background-blend-mode: multiply;
+    border-radius: 0 .7em .7em 0;
+  }
+  .board { box-shadow: 0 .8em 2.4em rgba(0, 0, 0, .55); }
+  .block {
+    position: absolute;
+    inset: .55em .7em .55em 0;
+    border-radius: 0 .3em .3em 0;
+    box-shadow: 1px 0 #4a4f78, 2px 0 #14172a, 3px 0 #4a4f78, 4px 0 #14172a, 5px 0 #4a4f78, 6px 0 #14172a;
+  }
+  .inside .block {
+    inset: .55em 0 .55em .7em;
+    border-radius: .3em 0 0 .3em;
+    box-shadow: -1px 0 #4a4f78, -2px 0 #14172a, -3px 0 #4a4f78, -4px 0 #14172a, -5px 0 #4a4f78, -6px 0 #14172a;
+  }
+
+  .cover {
+    z-index: 60;
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.6, 0, .4, 1), z-index 0s .5s;
+  }
+  .book:not([data-at='0']) .cover { transform: rotateY(-180deg); z-index: 10; }
+  .outside, .inside { position: absolute; inset: 0; backface-visibility: hidden; }
+  .inside { transform: rotateY(180deg); border-radius: .7em 0 0 .7em; }
+
+  .outside { width: 100%; padding: 0; cursor: pointer; color: #efe8ff; text-align: center; }
+  .outside::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .6), rgba(255, 255, 255, .12) 2.5%, rgba(0, 0, 0, .5) 5.2%, rgba(255, 255, 255, .06) 6.4%, transparent 9%),
+      radial-gradient(90% 60% at 60% 45%, rgba(165, 148, 255, .22), transparent);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 0 3em rgba(0, 0, 0, .55);
+  }
+  .frame {
+    position: absolute;
+    inset: 1.5em 1.5em 1.5em 3em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.9em 1.2em 1.7em;
+    border: 2px solid #a493ee;
+    border-radius: .3em;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .8), inset 0 1px 2px rgba(0, 0, 0, .8);
+  }
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: .4em;
+    border: 1px solid rgba(190, 174, 255, .55);
+    border-radius: .15em;
+  }
+  .title {
+    font: 700 3.9em/1.25 var(--font-heading);
+    letter-spacing: -.04em;
+    color: transparent;
+    background: linear-gradient(160deg, #fff, #b7a6ff 45%, #fff 60%, #a08df0);
+    background-clip: text;
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .75));
+  }
+  .medallion { flex: 1; width: 100%; min-height: 0; margin: .6em 0; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .7)); }
+  .sub { max-width: 23em; text-wrap: balance; line-height: 1.5; color: #d3c8fb; }
+  .author { margin-top: 1.1em; font-family: var(--font-mono); font-size: .9em; letter-spacing: .04em; }
+
+  .sheet {
+    position: absolute;
+    inset: .55em .7em .55em 50%;
+    pointer-events: none;
+  }
+  .front, .back, .cast, .flap { position: absolute; inset: 0; }
+  .front, .back { z-index: var(--z); }
+  .front, .flap { pointer-events: auto; }
+  .flap { transform-origin: 0 0; }
+  .cast { z-index: var(--z); overflow: hidden; visibility: hidden; }
+  .flap { overflow: hidden; background: linear-gradient(100deg, #2c3052, #232741); }
+  .lift { position: absolute; inset: 0; display: none; transform-origin: 0 0; }
+  .lift::before { content: ''; position: absolute; inset: 0; box-shadow: 0 0 1.1em .1em rgba(0, 0, 0, .7); }
+  .spare { display: none; }
+  .flap > i, .cast > i { position: absolute; top: 0; left: 0; transform-origin: 0 0; display: none; }
+  .flap > i {
+    background: linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .18) 14%, rgba(214, 203, 255, .34) 38%, rgba(214, 203, 255, .1) 60%, rgba(0, 0, 0, .2) 86%, transparent);
+  }
+  .cast > i { background: linear-gradient(90deg, rgba(0, 0, 0, .75), rgba(0, 0, 0, .3) 35%, transparent); }
+  .curling .cast { visibility: visible; }
+  .curling .flap > i, .curling .cast > i { display: block; }
+  .curling .front, .curling .flap, .curling .lift { will-change: transform, clip-path; }
+  .curling .lift { display: block; }
+  .off { visibility: hidden; }
+
+  .corner {
+    position: absolute;
+    z-index: 70;
+    bottom: .5em;
+    width: 6em;
+    height: 6em;
+    cursor: grab;
+    touch-action: none;
+  }
+  .corner:active { cursor: grabbing; }
+  .prev { left: .6em; }
+  .next { right: .6em; }
+  .book[data-at='0'] .corner { visibility: hidden; }
+  .book :focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 2px; }
+
+  .contents {
+    position: absolute;
+    inset: 0 calc(50% + 1.2em) 0 0;
+    display: flex;
+    flex-direction: column;
+    padding: 3em 3.6em 2.6em;
+    background: radial-gradient(110% 80% at 50% 0, rgba(124, 106, 239, .2), transparent 65%), var(--paper);
+    border-radius: .4em;
+    box-shadow: 0 .6em 2em rgba(0, 0, 0, .45);
+    transition: opacity .35s;
+  }
+  .contents::before {
+    content: '';
+    position: absolute;
+    inset: 1.1em;
+    border: 3px double rgba(165, 148, 255, .4);
+    pointer-events: none;
+  }
+  .contents h3 {
+    margin: 0;
+    font: 700 2em/1.3 var(--font-heading);
+    letter-spacing: -.02em;
+    text-align: center;
+    color: var(--color-text-primary);
+  }
+  .contents h4 {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin: .9em 0 .2em;
+    font: 400 .85em var(--font-heading);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+  }
+  .contents h4::before, .contents h4::after { content: ''; flex: 1; height: 1px; background: rgba(165, 148, 255, .35); }
+  .contents ol { flex: 1 1 0; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .contents li { flex: 1; display: flex; align-items: center; }
+  .contents button {
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    padding: .3em 0;
+    font-size: 1.12em;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .contents button:hover { color: var(--color-accent-light); }
+  .contents i { flex: 1; margin: 0 .6em; border-bottom: 2px dotted rgba(165, 148, 255, .45); }
+  .mark { flex: none; width: 3.9em; text-align: left; font: 400 .85em var(--font-mono); color: var(--color-accent-light); }
+  .number { min-width: 1.4em; text-align: right; font-family: var(--font-mono); }
+  .book:not([data-at='0']) > .contents { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+
+  /* One page at a time: only the right half of the book is shown. */
+  @media (max-width: 1079px) {
+    .book {
+      --page: min(100cqw, 72cqh);
+      left: calc(50cqw - 1.5 * var(--page));
+      width: calc(2 * var(--page));
+      max-width: none;
+      height: min(100cqh, 150cqw);
+      margin: 0;
+      font-size: min(3.45cqw, 2.3cqh, 1.15rem);
+      clip-path: inset(-3em -3em -3em 50%);
+    }
+    .prev { left: calc(50% + .6em); }
+    .contents { inset: 0; padding: 3em 2.4em 2.6em; border-radius: 0 .3em .3em 0; box-shadow: none; }
+    .hint {
+      display: block;
+      margin-top: 1.2em;
+      font: 400 .8em var(--font-heading);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #b7a6ff;
+    }
+  }
+
+  .theatre {
+    width: min(92vw, 150vh);
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+  .theatre::backdrop { background: rgba(8, 9, 18, .86); }
+  .theatre :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-border-accent);
+    border-radius: .6rem;
+    background: #000;
+  }
+  .theatre button {
+    display: block;
+    margin: 0 0 .6rem auto;
+    padding: .5rem 1.1rem;
+    color: #fff;
+    background: var(--color-accent-dark);
+    border-radius: 2rem;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  type Point = { x: number; y: number };
+
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const book = stage.querySelector<HTMLElement>('.book')!;
+  const board = book.querySelector<HTMLElement>('.board')!;
+  const outside = book.querySelector<HTMLElement>('.outside')!;
+  const inside = book.querySelector<HTMLElement>('.inside')!;
+  const contents = book.querySelector<HTMLElement>('.contents')!;
+  const nextCorner = book.querySelector<HTMLElement>('.next')!;
+  // Pages only move when the reader turns them, so this also runs with reduced motion on.
+  const TURN_MS = 1150;
+  const COVER_MS = 1000;
+
+  const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+  // For a page already moving under a finger: carries on and slows down, instead of starting from rest.
+  const coast = (t: number) => 1 - (1 - t) ** 2.4;
+
+  // A sheet's loose corner, measured from the bottom of the spine in units of the page size:
+  // x runs from 1 (unturned) to -1 (turned), y is how far the corner is lifted.
+  class Sheet {
+    at: Point = { x: 1, y: 0 };
+    private run = 0;
+    front: HTMLElement;
+    back: HTMLElement;
+    el: HTMLElement;
+    flap: HTMLElement;
+    private shine: HTMLElement;
+    private cast: HTMLElement;
+    private shadow: HTMLElement;
+    private lift: HTMLElement;
+
+    constructor(el: HTMLElement, index: number, count: number) {
+      const part = (name: string) => el.querySelector<HTMLElement>(name)!;
+      this.el = el;
+      this.front = part('.front');
+      this.back = part('.back');
+      this.flap = part('.flap');
+      this.shine = part('.flap > i');
+      this.cast = part('.cast');
+      this.shadow = part('.cast > i');
+      this.lift = part('.lift');
+
+      const z = 20 + count - index;
+      this.front.style.setProperty('--z', String(z));
+      this.cast.style.setProperty('--z', String(z));
+      this.back.style.setProperty('--z', String(20 + count + index));
+    }
+
+    place({ x, y }: Point) {
+      const W = this.el.clientWidth;
+      const H = this.el.clientHeight;
+      if (!W) return;
+
+      // The corner can't travel further from the spine than the page is wide.
+      let px = x * W;
+      let lift = Math.max(0, y * H);
+      const reach = Math.hypot(px, lift);
+      if (reach > W) {
+        px *= W / reach;
+        lift *= W / reach;
+      }
+      this.at = { x: px / W, y: lift / H };
+
+      const gap = Math.hypot(W - px, lift);
+      const flat = gap < 1;
+      const turned = px < 1 - W && lift < 1;
+      this.el.classList.toggle('curling', !flat && !turned);
+      this.front.classList.toggle('off', turned);
+      this.back.classList.toggle('off', flat);
+      if (flat || turned) {
+        this.front.style.clipPath = '';
+        this.flap.style.clipPath = '';
+        this.flap.style.transform = `translateX(${-W}px)`;
+        return;
+      }
+
+      // The fold is the perpendicular bisector between the corner's home and where it is now.
+      const nx = (W - px) / gap;
+      const ny = lift / gap;
+      const mx = (W + px) / 2;
+      const my = H - lift / 2;
+      const side = (p: Point) => (p.x - mx) * nx + (p.y - my) * ny;
+
+      // Splits the page, grown by m on every side, into the parts before and beyond the fold.
+      const split = (m: number) => {
+        const corners = [{ x: -m, y: -m }, { x: W + m, y: -m }, { x: W + m, y: H + m }, { x: -m, y: H + m }];
+        const kept: Point[] = [];
+        const folded: Point[] = [];
+        corners.forEach((a, i) => {
+          const b = corners[(i + 1) % 4];
+          const sa = side(a);
+          const sb = side(b);
+          (sa <= 0 ? kept : folded).push(a);
+          if (sa <= 0 !== sb <= 0) {
+            const k = sa / (sa - sb);
+            const cut = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+            kept.push(cut);
+            folded.push(cut);
+          }
+        });
+        return { kept, folded };
+      };
+      const { kept, folded } = split(0);
+      const mirrored = (points: Point[]) => points.map((p) => ({ x: W - p.x, y: p.y }));
+      const polygon = (points: Point[]) => `polygon(${points.map((p) => `${p.x}px ${p.y}px`).join()})`;
+
+      this.front.style.clipPath = polygon(kept);
+      this.flap.style.clipPath = polygon(mirrored(folded));
+      this.lift.style.clipPath = polygon(mirrored(split(W * 0.08).folded));
+
+      // Reflect the folded part across the fold; the back page is printed mirrored, so x is W - x.
+      const k = (W - mx) * nx - my * ny;
+      const matrix = [2 * nx * nx - 1, 2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, W - 2 * nx * k, -2 * ny * k];
+      this.flap.style.transform = `matrix(${matrix.join()})`;
+      this.lift.style.transform = this.flap.style.transform;
+
+      const long = 2 * (W + H);
+      const roll = Math.min(gap / 2, W * 0.42);
+      const strip = (el: HTMLElement, cx: number, dx: number, width: number) => {
+        el.style.width = `${width}px`;
+        el.style.height = `${long}px`;
+        el.style.transform = `translate(${cx}px, ${my}px) rotate(${Math.atan2(ny, dx)}rad) translateY(-50%)`;
+      };
+      // Light and shadow fade as the page lands, so nothing blinks off at the end.
+      const landing = String(Math.min(1, (W + px) / (W * 0.5)));
+      this.shine.style.opacity = landing;
+      this.shadow.style.opacity = landing;
+      strip(this.shine, W - mx, -nx, roll);
+      strip(this.shadow, mx, nx, Math.min(gap / 2, W * 0.22));
+    }
+
+    to(end: Point, ms: number, arc = 0, pace = ease) {
+      const run = ++this.run;
+      const start = this.at;
+      return new Promise<void>((done) => {
+        const began = performance.now();
+        const step = (now: number) => {
+          if (run !== this.run) return done();
+          const t = Math.min(1, Math.max(0, (now - began) / ms));
+          const e = pace(t);
+          this.place({
+            x: start.x + (end.x - start.x) * e,
+            y: start.y + (end.y - start.y) * e + arc * Math.sin(Math.PI * e ** 0.65),
+          });
+          if (t < 1) requestAnimationFrame(step);
+          else done();
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    grab(point: Point) {
+      this.run++;
+      this.place(point);
+    }
+
+    turn(forward: boolean, released = false) {
+      const end = { x: forward ? -1 : 1, y: 0 };
+      const distance = Math.abs(end.x - this.at.x) / 2;
+      return this.to(end, Math.max(TURN_MS * distance, TURN_MS / 2.5), released ? 0 : 0.18 * distance, released ? coast : ease);
+    }
+  }
+
+  const els = [...book.querySelectorAll<HTMLElement>('.sheet')];
+  const allSheets = els.map((el, i) => new Sheet(el, i, els.length));
+  // Every page except the last, which is fixed to the back board.
+  const pages = [inside, ...els].flatMap((el) => [...el.querySelectorAll<HTMLElement>('.page')]);
+  const narrow = matchMedia('(max-width: 1079px)');
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+  // Position 0 is the closed book; position n shows sheet n-2's back and sheet n-1's front.
+  // With a single page showing, only the front is in view, so each sheet carries one page and a blank back.
+  let single = false;
+  let sheets: Sheet[] = [];
+  let last = 0;
+  let at = 0;
+  let busy = false;
+
+  const REST = { x: 0.95, y: 0.022 };
+  const PEEL = { x: 0.8, y: 0.1 };
+
+  function layout() {
+    single = narrow.matches;
+    const fronts = single ? [contents, ...pages] : pages.filter((_, i) => i % 2);
+    const backs = single ? [] : pages.filter((_, i) => i && i % 2 === 0);
+    fronts.forEach((page, i) => allSheets[i].front.append(page));
+    backs.forEach((page, i) => allSheets[i].flap.prepend(page));
+    if (!single) {
+      inside.querySelector('.block')!.append(pages[0]);
+      book.prepend(contents);
+    }
+    pages.forEach((page, i) => page.classList.toggle('verso', !single && i % 2 === 0));
+
+    sheets = allSheets.slice(0, fronts.length);
+    last = sheets.length + 1;
+    at = 0;
+    book.dataset.at = '0';
+    allSheets.forEach((sheet, i) => {
+      sheet.el.classList.toggle('spare', i >= sheets.length);
+      sheet.grab({ x: 1, y: 0 });
+    });
+    settle();
+  }
+
+  // Only the open spread, plus one sheet either side ready to turn, is painted and focusable.
+  function settle() {
+    sheets.forEach((sheet, i) => {
+      els[i].classList.toggle('off', i < at - 3 || i > at);
+      sheet.front.inert = i !== at - 1;
+      sheet.back.inert = i !== at - 2;
+    });
+    // Decode the neighbours' photos now, so a turn never waits for one.
+    if (stage.offsetParent) {
+      [...els.slice(Math.max(0, at - 3), at + 2), board, inside].forEach((el) =>
+        el.querySelectorAll('img').forEach((img) => {
+          img.loading = 'eager';
+          img.decode().catch(() => {});
+        }));
+    }
+    outside.inert = at !== 0;
+    inside.inert = at !== 1;
+    board.inert = at !== last;
+    nextCorner.setAttribute('aria-label', at === last ? 'Back to the cover' : 'Next page');
+    if (at > 0) sheets[at - 1]?.to(REST, 350);
+  }
+
+  async function goTo(target: number, released = false) {
+    if (busy || target === at || target < 0 || target > last) return;
+    busy = true;
+    const from = at;
+    const forward = target > from;
+    at = target;
+    els.slice(Math.max(0, Math.min(from, at) - 2), Math.max(from, at)).forEach((el) => el.classList.remove('off'));
+
+    const jobs: Promise<unknown>[] = [];
+    const moving = sheets.slice(Math.max(0, Math.min(from, at) - 1), Math.max(from, at) - 1);
+    if (!forward) {
+      moving.reverse();
+      sheets[from - 1]?.to({ x: 1, y: 0 }, 150);
+    }
+    // A long jump through single pages turns three sheets; the rest move while they are covered.
+    const covered = single && moving.length > 3 ? moving.splice(1, moving.length - 3) : [];
+    if (forward) covered.forEach((sheet) => sheet.grab({ x: -1, y: 0 }));
+    const coverMoves = from === 0 || at === 0;
+    if (coverMoves && !forward && moving.length) {
+      jobs.push(wait(moving.length * 110 + TURN_MS * 0.6).then(() => { book.dataset.at = String(at); return wait(COVER_MS); }));
+    } else {
+      book.dataset.at = String(at);
+      if (coverMoves) jobs.push(wait(COVER_MS));
+    }
+    const lead = coverMoves && forward ? COVER_MS * 0.55 : 0;
+    moving.forEach((sheet, i) => jobs.push(wait(lead + i * 110).then(() => sheet.turn(forward, released))));
+
+    await Promise.all(jobs);
+    if (!forward) covered.forEach((sheet) => sheet.grab({ x: 1, y: 0 }));
+    busy = false;
+    settle();
+  }
+
+  const turn = (step: number, released = false) => goTo(step > 0 && at === last ? 0 : at + step, released);
+
+  book.querySelectorAll<HTMLElement>('.corner').forEach((corner) => {
+    const step = Number(corner.dataset.turn);
+    const forward = step > 0;
+    const sheet = () => sheets[forward ? at - 1 : at - 2];
+    const home = () => (forward ? REST : { x: -1, y: 0 });
+    let from: Point | null = null;
+    let dragged = false;
+
+    const locate = (event: PointerEvent): Point => {
+      const spine = els[0].getBoundingClientRect();
+      return { x: (event.clientX - spine.left) / spine.width, y: (spine.bottom - event.clientY) / spine.height };
+    };
+
+    corner.addEventListener('pointerenter', () => {
+      if (!busy && !from) sheet()?.to(forward ? PEEL : { x: -PEEL.x, y: PEEL.y }, 260);
+    });
+    corner.addEventListener('pointerleave', () => {
+      if (!busy && !from) sheet()?.to(home(), 260);
+    });
+    corner.addEventListener('pointerdown', (event) => {
+      if (busy || event.button) return;
+      from = { x: event.clientX, y: event.clientY };
+      dragged = false;
+      corner.setPointerCapture(event.pointerId);
+    });
+    corner.addEventListener('pointermove', (event) => {
+      if (!from || !sheet()) return;
+      dragged ||= Math.hypot(event.clientX - from.x, event.clientY - from.y) > 6;
+      if (dragged) sheet().grab(locate(event));
+    });
+    const release = () => {
+      if (!from) return;
+      from = null;
+      if (!dragged) return;
+      const { x } = sheet().at;
+      if (forward ? x < 0.35 : x > -0.35) turn(step, true);
+      else sheet().to(home(), 350);
+    };
+    corner.addEventListener('pointerup', release);
+    corner.addEventListener('pointercancel', release);
+    corner.addEventListener('click', (event) => {
+      if (event.detail) corner.blur();
+      if (!dragged) turn(step);
+      dragged = false;
+    });
+  });
+
+  const theatre = document.querySelector<HTMLDialogElement>('.theatre')!;
+  book.querySelector('.video')!.addEventListener('click', (event) => {
+    if (swiped || matchMedia('(max-width: 767px)').matches) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    const id = new URL((event.currentTarget as HTMLAnchorElement).href).searchParams.get('v');
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+    player.title = 'Life in Lebanon';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    theatre.append(player);
+    theatre.showModal();
+  });
+  theatre.addEventListener('click', () => theatre.close());
+  theatre.addEventListener('close', () => theatre.querySelector('iframe')?.remove());
+
+  // Swiping anywhere drags the page along with the finger.
+  let swipe: { x: number; y: number; dx: number; began: number; active: boolean } | null = null;
+  let swiped = false;
+  const swipeSheet = () => sheets[swipe!.dx < 0 ? at - 1 : at - 2];
+
+  book.addEventListener('pointerdown', (event) => {
+    swiped = false;
+    if ((!single && event.pointerType === 'mouse') || busy || !event.isPrimary || event.button || (event.target as HTMLElement).closest('.corner')) return;
+    swipe = { x: event.clientX, y: event.clientY, dx: 0, began: event.timeStamp, active: false };
+  });
+  book.addEventListener('pointermove', (event) => {
+    if (!swipe || !event.isPrimary) return;
+    const dx = event.clientX - swipe.x;
+    if (!swipe.active) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - swipe.y)) return;
+      swipe.active = swiped = true;
+      swipe.dx = dx;
+      book.setPointerCapture(event.pointerId);
+    }
+    if (dx < 0 !== swipe.dx < 0) return;
+    swipe.dx = dx;
+    if (at === 0) return;
+    const pulled = Math.min(2, (Math.abs(dx) * (single ? 4 : 3)) / book.clientWidth);
+    swipeSheet()?.grab({ x: dx < 0 ? 1 - pulled : pulled - 1, y: 0.14 * Math.sin((Math.PI * pulled) / 2) });
+  });
+  const endSwipe = (event: PointerEvent) => {
+    if (!swipe || !event.isPrimary) return;
+    const { active, dx, began } = swipe;
+    const sheet = swipeSheet();
+    swipe = null;
+    if (!active) return;
+    const far = Math.abs(dx) > book.clientWidth * 0.12;
+    const quick = Math.abs(dx) > 30 && event.timeStamp - began < 300;
+    const forward = dx < 0;
+    if (event.type === 'pointerup' && (far || quick) && !(forward && at === last)) turn(forward ? 1 : -1, true);
+    else if (at > 0) sheet?.to(forward ? REST : { x: -1, y: 0 }, 300);
+  };
+  book.addEventListener('pointerup', endSwipe);
+  book.addEventListener('pointercancel', endSwipe);
+
+  book.addEventListener('click', (event) => {
+    if (swiped) return event.preventDefault();
+    const el = event.target as HTMLElement;
+    if (el.closest('.outside')) return goTo(1);
+    const chapter = el.closest<HTMLElement>('[data-page]');
+    if (chapter) {
+      const page = Number(chapter.dataset.page);
+      return goTo(single ? page + 1 : Math.ceil(page / 2));
+    }
+    if (at === 0 || el.closest('a, .corner') || getSelection()?.toString()) return;
+    const { left, width } = book.getBoundingClientRect();
+    turn(event.clientX > left + width * (single ? 0.65 : 0.5) ? 1 : -1);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!stage.offsetParent || theatre.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight') turn(1);
+    if (event.key === 'ArrowLeft') turn(-1);
+  });
+
+  new ResizeObserver(() => sheets.forEach((sheet) => sheet.place(sheet.at))).observe(book);
+  narrow.addEventListener('change', layout);
+  layout();
+</script>
