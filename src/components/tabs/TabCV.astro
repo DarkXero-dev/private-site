@@ -1,92 +1,91 @@
 ---
-// CV — synced from Stefan-Chaanine-Resume-ATS.pdf, styled to match the site
-const summary = 'IT and technical support specialist with 15+ years across Apple systems, enterprise IT, and open-source infrastructure. Hands-on with macOS, Windows, Linux, iOS, and Android: hardware diagnostics, software troubleshooting, systems administration, and technical documentation. Sole maintainer of an international Linux distribution since 2020, running release management, packaging, and infrastructure end to end. Multilingual (English C2, French C1, Arabic native). EU citizen based in Thessaloniki, targeting IT support, technical support, or systems administration roles.';
+// Content mirrors public/Stefan-Chaanine-Resume.pdf and its ATS version: update all three together
+const summary = 'In-store sales executive with several years selling Apple products in Beirut and Dubai. Comfortable advising customers on devices and closing sales face to face. Recently worked in customer care. Fluent in English and French, native Arabic speaker.';
 
-const jobs = [
+const experience = [
   {
-    company: 'XeroLinux (Open Source)',
-    location: 'Remote',
-    period: '2020 – Present',
-    role: 'Independent Technical Project Lead',
-    description: 'Sole maintainer of an international Linux distribution.',
-    tasks: [
-      'Packaging, release management, and system-level troubleshooting for a global user base',
-      'Community infrastructure (wiki, Discord) and full technical documentation',
+    title: 'Sales Experience',
+    jobs: [
+      {
+        role: 'Sales Executive',
+        company: 'iStyle (Apple Premium Reseller)',
+        location: 'Beirut and Dubai',
+        period: '2015 – 2019',
+        tasks: [
+          'Advised customers in store on Apple products and helped them choose the right device',
+          'Handled sales, accessories and upselling on the shop floor',
+        ],
+      },
     ],
   },
   {
-    company: 'Teleperformance',
-    location: 'Thessaloniki, Greece (Work From Home)',
-    period: 'Aug – Dec 2026',
-    role: 'Customer Support Agent, Coffee Machine Brand',
-    description: 'Remote customer support for a well-known coffee machine brand (4 months).',
-    tasks: [
-      'Helped customers get the best out of their devices, from usage guidance to setup',
-      'Handled troubleshooting, repairs, and replacements end to end',
-      'Left after a few months as the role took a toll on my mental well-being, but learned a lot',
-      'Came away with real respect for support agents and how hard their work is',
-    ],
-  },
-  {
-    company: 'Apple EU HQ',
-    location: 'Cork, Ireland',
-    period: '2019 – 2020',
-    role: 'Transcriber and AI/ML Data Specialist, French Siri Team',
-    description: 'French-language Siri NLP quality assurance, Apple EU HQ.',
-    tasks: [
-      'Quality-assured French-language Siri NLP responses for accuracy and policy compliance',
-      'Geo-tagging and cross-functional QA with machine learning engineering teams',
-    ],
-  },
-  {
-    company: 'iStyle Computers',
-    location: 'Dubai and Beirut',
-    period: '2015 – 2019',
-    role: 'Sales Executive & Cashier, Apple Technical Support',
-    description: 'High-volume Apple retail, up to $150K monthly turnover.',
-    tasks: [
-      'Sales Executive and Cashier handling POS, receipts, and store accounts',
-      'Diagnosed and resolved hardware, software, and peripheral issues for Apple products',
-      'Up to $150K monthly turnover during Back to School and Black Friday peaks',
-    ],
-  },
-  {
-    company: 'Unilog Lebanon',
-    location: 'Beirut, Lebanon',
-    period: '2010 – 2015',
-    role: 'Junior IT Support Technician',
-    description: 'On-site IT support for enterprise client Régie Lebanon.',
-    tasks: [
-      'On-site support and troubleshooting for enterprise client Régie Lebanon',
-      'Maintained operational continuity across Windows and mixed-OS environments',
-    ],
-  },
-  {
-    company: 'Independent',
-    location: 'Beirut, Lebanon',
-    period: '2003 – 2009',
-    role: 'Freelance IT Technician',
-    description: 'PC and Mac repair and diagnostics for individual and SMB clients.',
-    tasks: [
-      'PC and Mac hardware repair, software diagnostics, and technical maintenance',
+    title: 'Other Experience',
+    jobs: [
+      {
+        role: 'Customer Care Advisor',
+        company: 'Teleperformance (Coffee machine brand project)',
+        location: 'Thessaloniki, Greece (Remote)',
+        period: 'Aug 2026 – Dec 2026',
+        tasks: [
+          'Helped customers get the best out of their coffee machines, from usage guidance to setup',
+          'Handled troubleshooting, repairs and replacements end to end',
+        ],
+      },
+      {
+        role: 'Independent Maintainer',
+        company: 'XeroLinux (Open Source Linux Distribution)',
+        location: 'Remote',
+        period: '2020 – Present',
+        tasks: [
+          'Run the project, community wiki and Discord on my own, alongside my jobs',
+        ],
+      },
+      {
+        role: 'French Siri Transcriber',
+        company: 'Apple',
+        location: 'Cork, Ireland',
+        period: '2019 – 2020',
+        tasks: [
+          "Reviewed French-language Siri responses for accuracy as part of Apple's machine learning project",
+        ],
+      },
+      {
+        role: 'Office IT Helper',
+        company: 'Unilog',
+        location: 'Beirut',
+        period: '2010 – 2015',
+        tasks: [
+          'First point of contact for staff, fixing day-to-day computer problems on the spot',
+          'Resolved printer, peripheral and basic software issues quickly so people could get back to work',
+          'Dealt with a wide range of users and requests daily, staying patient and clear with non-technical colleagues',
+        ],
+      },
+      {
+        role: 'Freelance PC Technician',
+        company: 'Independent',
+        location: 'Beirut',
+        period: '2003 – 2009',
+        tasks: [
+          'Fixed PCs and installed software and games for neighbours and local customers',
+        ],
+      },
     ],
   },
 ];
 
 const languages = [
-  { name: 'English', level: 'C2 (Bilingual)', fluency: 100 },
+  { name: 'English', level: 'Fluent', fluency: 100 },
   { name: 'French', level: 'C1', fluency: 80 },
-  { name: 'Arabic', level: 'Mother tongue', fluency: 100 },
+  { name: 'Arabic', level: 'Native speaker', fluency: 100 },
 ];
 
 const skills = [
-  'IT & Technical Support (Hardware/Software Diagnostics)',
-  'Linux / macOS / Windows Administration',
-  'Systems Diagnostics & Troubleshooting',
-  'IT Ticketing & Case Management',
-  'Remote & On-site Support',
-  'iOS / Android',
-  'Release Management & Technical Documentation',
+  'In-Store Sales',
+  'Apple Products Knowledge',
+  'Upselling and Accessories',
+  'Customer Advice',
+  'Customer Care',
+  'Basic IT Troubleshooting',
 ];
 ---
 
@@ -111,7 +110,7 @@ const skills = [
         <h3 class="font-[family-name:var(--font-heading)] text-lg font-bold text-[var(--color-text-primary)]">
           Stefan Chaanine
         </h3>
-        <p class="text-sm text-[var(--color-accent)] mt-0.5">IT & Technical Support Specialist &mdash; Apple Systems & Linux Administration</p>
+        <p class="text-sm text-[var(--color-accent)] mt-0.5">Sales Executive, Apple Products</p>
       </div>
     <div class="flex flex-wrap gap-2 mt-4">
       <a href="mailto:steve.chaanine@gmail.com"
@@ -121,10 +120,16 @@ const skills = [
       </a>
       <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full">
         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        Thessaloniki, Greece
+        Lebanon
       </span>
       <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-accent)] border border-[var(--color-border-accent)] bg-[var(--color-accent-dim)] rounded-full">
         EU Citizen (Greek passport)
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full">
+        Work authorization: EU, no permit needed
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full">
+        Ready to relocate
       </span>
     </div>
     </div>
@@ -140,14 +145,15 @@ const skills = [
   </div>
 
   <!-- Experience -->
+  {experience.map((section) => (
   <div class="space-y-4">
     <h3 class="flex items-center gap-2 font-[family-name:var(--font-heading)] text-sm text-[var(--color-accent)] uppercase tracking-widest">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path stroke-linecap="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
-      Professional Experience
+      {section.title}
     </h3>
 
     <div class="relative space-y-6 before:content-[''] before:absolute before:left-[-9px] before:top-2 before:bottom-2 before:w-px before:bg-[var(--color-border)]">
-      {jobs.map((job) => (
+      {section.jobs.map((job) => (
         <div class="relative">
           <span class="absolute -left-[18px] top-1 w-[18px] h-[18px] rounded-full bg-[var(--color-bg-tab-active)] border-2 border-[var(--color-accent)] flex items-center justify-center">
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]"></span>
@@ -156,21 +162,19 @@ const skills = [
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
               <div>
                 <h4 class="font-[family-name:var(--font-heading)] text-sm font-bold text-[var(--color-text-primary)]">
-                  {job.company}
+                  {job.role}
                 </h4>
-                <p class="text-xs text-[var(--color-text-muted)]">{job.location}</p>
+                <p class="text-xs text-[var(--color-text-muted)]">{job.company} · {job.location}</p>
               </div>
               <span class="font-[family-name:var(--font-mono)] text-xs text-[var(--color-accent)] whitespace-nowrap px-2 py-0.5 border border-[var(--color-border-accent)] rounded-full">
                 {job.period}
               </span>
             </div>
-            <p class="text-sm font-medium text-[var(--color-text-primary)]">{job.role}</p>
-            <p class="text-xs text-[var(--color-text-secondary)] truncate">{job.description}</p>
             <ul class="space-y-1.5">
               {job.tasks.map((task) => (
-                <li class="flex items-center gap-2 text-xs text-[var(--color-text-secondary)] min-w-0">
+                <li class="flex items-baseline gap-2 text-xs text-[var(--color-text-secondary)]">
                   <span class="dot shrink-0"></span>
-                  <span class="truncate">{task}</span>
+                  <span>{task}</span>
                 </li>
               ))}
             </ul>
@@ -179,6 +183,7 @@ const skills = [
       ))}
     </div>
   </div>
+  ))}
 
   <!-- Education -->
   <div class="space-y-3">
@@ -192,11 +197,11 @@ const skills = [
           <h4 class="font-[family-name:var(--font-heading)] text-sm font-bold text-[var(--color-text-primary)]">
             Louis Massignon French High School
           </h4>
-          <p class="text-xs text-[var(--color-text-muted)]">Abu Dhabi, United Arab Emirates</p>
+          <p class="text-xs text-[var(--color-text-muted)]">Abu Dhabi, UAE</p>
         </div>
         <span class="font-[family-name:var(--font-mono)] text-xs text-[var(--color-accent)]">1998</span>
       </div>
-      <p class="text-xs text-[var(--color-text-secondary)] mt-2">Baccalaureate level</p>
+      <p class="text-xs text-[var(--color-text-secondary)] mt-2">Baccalaureate</p>
     </div>
   </div>
 
@@ -221,11 +226,11 @@ const skills = [
     </div>
   </div>
 
-  <!-- Technical Skills -->
+  <!-- Core Skills -->
   <div class="space-y-3">
     <h3 class="flex items-center gap-2 font-[family-name:var(--font-heading)] text-sm text-[var(--color-accent)] uppercase tracking-widest">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5a4 4 0 00-5.4 5.4L3 15v3h3l6.1-6.1a4 4 0 005.4-5.4l-2.6 2.6-2-2 2.6-2.6z"/></svg>
-      Technical Skills
+      Core Skills
     </h3>
     <div class="info-card p-5">
       <div class="flex flex-wrap gap-2">
