@@ -220,7 +220,7 @@ const silverLinings = [
             if you bother to look for it.
           </p>
         </div>
-        <canvas id="lebanon-flag" class="flag shrink-0" aria-hidden="true"></canvas>
+        <canvas data-flag="/lebanon-flag.webp" class="flag shrink-0" aria-hidden="true"></canvas>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-6 gap-3 lg:[&>:last-child]:col-span-2 xl:[&>*]:col-span-2 xl:[&>:nth-child(n+4)]:col-span-3">
@@ -240,9 +240,12 @@ const silverLinings = [
         still there, I just don't give it all my attention anymore, and life hurts a lot less that way. Not everyone will see it this way, and that's okay. It's just how I feel.
       </p>
 
-      <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1">
-        <p class="text-base font-medium text-[var(--color-text-primary)]">And really, it comes down to this: it's home.</p>
-        <p class="text-sm text-[var(--color-text-secondary)]">Nowhere else will ever replace it. That's why I'm back.</p>
+      <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1 flex items-center gap-4">
+        <canvas data-flag="/lebanon-flag-intact.webp" class="flag flag-small shrink-0" aria-hidden="true"></canvas>
+        <div>
+          <p class="text-base font-medium text-[var(--color-text-primary)]">And really, it comes down to this: it's home.</p>
+          <p class="text-sm text-[var(--color-text-secondary)]">Nowhere else will ever replace it. That's why I'm back.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -296,62 +299,69 @@ const silverLinings = [
     width: 200px;
     height: 160px;
   }
+  .flag-small {
+    width: 60px;
+    height: 48px;
+  }
 </style>
 
 <script>
-  const canvas = document.getElementById('lebanon-flag') as HTMLCanvasElement;
-  const ctx = canvas.getContext('2d')!;
-  const cloth = new Image();
-
+  const BASE_W = 200;
   const TOP = 11;
-  const CLOTH_W = 200;
   const CLOTH_H = 133;
 
-  function draw(ms: number) {
-    const dpr = window.devicePixelRatio || 1;
-    const w = Math.round(canvas.clientWidth * dpr);
-    const h = Math.round(canvas.clientHeight * dpr);
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    ctx.clearRect(0, 0, w, h);
+  function waveFlag(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d')!;
+    const cloth = new Image();
 
-    const t = ms / 1000;
-    const cols = Math.min(Math.round(CLOTH_W * dpr), w);
-    const wave = (u: number) =>
-      (0.3 + 0.7 * u) * (7 * Math.sin(8.5 * u - 4.6 * t) + 2.2 * Math.sin(17 * u - 7.3 * t + 1)) + 5 * u * u;
+    function draw(ms: number) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(canvas.clientWidth * dpr);
+      const h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      ctx.clearRect(0, 0, w, h);
 
-    ctx.globalCompositeOperation = 'source-over';
-    for (let i = 0; i < cols; i++) {
-      const u = i / cols;
-      ctx.drawImage(cloth, u * cloth.width, 0, cloth.width / cols, cloth.height,
-        i, (TOP + wave(u)) * dpr, 1, CLOTH_H * dpr);
+      const t = ms / 1000;
+      const scale = w / BASE_W;
+      const wave = (u: number) =>
+        (0.3 + 0.7 * u) * (7 * Math.sin(8.5 * u - 4.6 * t) + 2.2 * Math.sin(17 * u - 7.3 * t + 1)) + 5 * u * u;
+
+      ctx.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < w; i++) {
+        const u = i / w;
+        ctx.drawImage(cloth, u * cloth.width, 0, cloth.width / w, cloth.height,
+          i, (TOP + wave(u)) * scale, 1, CLOTH_H * scale);
+      }
+
+      // source-atop keeps the fold shading off the holes and torn edges
+      ctx.globalCompositeOperation = 'source-atop';
+      for (let i = 0; i < w; i++) {
+        const u = i / w;
+        const slope = (wave(u + 0.01) - wave(u)) / 0.01 / 70;
+        ctx.fillStyle = slope > 0
+          ? `rgba(0, 0, 0, ${Math.min(slope * 0.5, 0.55)})`
+          : `rgba(255, 244, 225, ${Math.min(-slope * 0.16, 0.18)})`;
+        ctx.fillRect(i, 0, 1, h);
+      }
     }
 
-    // source-atop keeps the fold shading off the holes and torn edges
-    ctx.globalCompositeOperation = 'source-atop';
-    for (let i = 0; i < cols; i++) {
-      const u = i / cols;
-      const slope = (wave(u + 0.01) - wave(u)) / 0.01 / 70;
-      ctx.fillStyle = slope > 0
-        ? `rgba(0, 0, 0, ${Math.min(slope * 0.5, 0.55)})`
-        : `rgba(255, 244, 225, ${Math.min(-slope * 0.16, 0.18)})`;
-      ctx.fillRect(i, 0, 1, h);
-    }
+    let frame = 0;
+    const loop = (ms: number) => {
+      draw(ms);
+      frame = requestAnimationFrame(loop);
+    };
+
+    cloth.onload = () => {
+      new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(frame);
+        if (entry.isIntersecting) frame = requestAnimationFrame(loop);
+      }).observe(canvas);
+    };
+    cloth.src = canvas.dataset.flag!;
   }
 
-  let frame = 0;
-  const loop = (ms: number) => {
-    draw(ms);
-    frame = requestAnimationFrame(loop);
-  };
-
-  cloth.onload = () => {
-    new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      if (entry.isIntersecting) frame = requestAnimationFrame(loop);
-    }).observe(canvas);
-  };
-  cloth.src = '/lebanon-flag.webp';
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-flag]').forEach(waveFlag);
 </script>
