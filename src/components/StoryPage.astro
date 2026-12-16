@@ -159,11 +159,8 @@ const step = steps[id];
       </ul>
       <p set:html={story.whyBackClosing} />
       <div class="home">
-        <canvas data-flag="/lebanon-flag-intact.webp" aria-hidden="true"></canvas>
-        <div>
-          <p><strong>And really, it comes down to this: it's home.</strong></p>
-          <p>Nowhere else will ever replace it. That's why I'm back.</p>
-        </div>
+        <p><strong>And really, it comes down to this: it's home.</strong></p>
+        <p>Nowhere else will ever replace it. That's why I'm back.</p>
       </div>
     </>
   )}
@@ -339,8 +336,7 @@ const step = steps[id];
   .linings h4 { margin: 0; font-size: .95em; font-weight: 600; line-height: 1.4; text-align: left; color: var(--color-text-primary); }
   .linings p { font-size: .84em; line-height: 1.4; }
   .linings ~ p { font-size: .95em; }
-  .home { font-size: .9em; text-align: left; display: flex; align-items: center; gap: 1em; padding-left: 1em; border-left: 2px solid var(--color-accent); }
-  .home canvas { flex: none; width: 4em; height: 3.2em; }
+  .home { font-size: .9em; text-align: left; padding-left: 1em; border-left: 2px solid var(--color-accent); }
   .home strong { color: var(--color-text-primary); }
 
   .plate {

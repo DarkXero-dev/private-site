@@ -149,12 +149,9 @@ import { story, silverLinings } from '../../data/story';
 
       <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBackClosing} />
 
-      <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1 flex items-center gap-4">
-        <canvas data-flag="/lebanon-flag-intact.webp" class="flag-small shrink-0" aria-hidden="true"></canvas>
-        <div>
-          <p class="text-base font-medium text-[var(--color-text-primary)]">And really, it comes down to this: it's home.</p>
-          <p class="text-sm text-[var(--color-text-secondary)]">Nowhere else will ever replace it. That's why I'm back.</p>
-        </div>
+      <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1">
+        <p class="text-base font-medium text-[var(--color-text-primary)]">And really, it comes down to this: it's home.</p>
+        <p class="text-sm text-[var(--color-text-secondary)]">Nowhere else will ever replace it. That's why I'm back.</p>
       </div>
     </div>
   </div>
@@ -202,10 +199,6 @@ import { story, silverLinings } from '../../data/story';
     width: 200px;
     height: 160px;
   }
-  .flag-small {
-    width: 60px;
-    height: 48px;
-  }
 </style>
 
 <script>
@@ -246,7 +239,7 @@ import { story, silverLinings } from '../../data/story';
   function waveFlag(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl');
     if (!gl) return;
-    const mending = canvas.closest('.mending-flag');
+    const mending = canvas.closest('.mending-flag')!;
 
     const program = gl.createProgram()!;
     for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -296,11 +289,9 @@ import { story, silverLinings } from '../../data/story';
       }
       time += step;
       gl.uniform2f(phase, (4.6 * time) % (2 * Math.PI), (7.3 * time - 1) % (2 * Math.PI));
-      if (mending) {
-        const healed = Math.min(Math.max((age - TORN_SECONDS) / MENDING_SECONDS, 0), 1);
-        gl.uniform1f(mend, healed);
-        mending.classList.toggle('mended', healed > 0.55);
-      }
+      const healed = Math.min(Math.max((age - TORN_SECONDS) / MENDING_SECONDS, 0), 1);
+      gl.uniform1f(mend, healed);
+      mending.classList.toggle('mended', healed > 0.55);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
@@ -316,9 +307,7 @@ import { story, silverLinings } from '../../data/story';
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     };
-    const textures = [load(canvas.dataset.flag!, 0)];
-    if (mending) textures.push(load(canvas.dataset.mended!, 1));
-    Promise.all(textures).then(() => {
+    Promise.all([load(canvas.dataset.flag!, 0), load(canvas.dataset.mended!, 1)]).then(() => {
       new IntersectionObserver(([entry]) => {
         cancelAnimationFrame(frame);
         if (entry.isIntersecting) frame = requestAnimationFrame(loop);
