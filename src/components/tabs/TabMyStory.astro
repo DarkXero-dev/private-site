@@ -264,7 +264,6 @@ import { story, silverLinings } from '../../data/story';
     let before = 0;
     let frame = 0;
     let age = 0;
-    let shut = 0;
 
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
@@ -275,12 +274,10 @@ import { story, silverLinings } from '../../data/story';
       const step = Math.min(now - before, 50) / 1000;
       before = now;
       // Pages of the book that aren't open are inert; their flag holds still until they are.
-      // Once the page is well out of sight the flag is torn again, ready for the next visit.
-      shut = canvas.closest('[inert]') ? shut + step : 0;
-      const reset = shut > 3 && age > 0;
-      if (!w || (shut && !resized && !reset)) return;
-      if (reset) age = 0;
-      else if (!shut) age += step;
+      // A page turns inert once its flip is over, so the flag is torn again for the next visit out of sight.
+      const shut = !!canvas.closest('[inert]');
+      if (!w || (shut && !resized && !age)) return;
+      age = shut ? 0 : age + step;
       if (resized) {
         canvas.width = w;
         canvas.height = h;

@@ -28,4 +28,5 @@ interface Props {
   span:last-child { opacity: 0; transition-delay: 0s; }
   .mended span { opacity: 0; transition-delay: 0s; }
   .mended span:last-child { opacity: 1; transition-delay: 1.25s; }
+  :global([inert]) span { transition: none; }
 </style>
