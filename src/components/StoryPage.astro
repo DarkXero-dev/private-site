@@ -1,6 +1,6 @@
 ---
 import MendingFlag from './MendingFlag.astro';
-import { CEDAR_PATH, story, silverLinings } from '../data/story';
+import { CEDAR_PATH, chapterHeadings, story, silverLinings } from '../data/story';
 
 interface Props {
   id: string;
@@ -12,35 +12,29 @@ const { id, folio, back } = Astro.props;
 
 const WIKI = 'https://commons.wikimedia.org/wiki/Special:FilePath';
 
-const steps: Record<string, { label: string; photos: { src: string; alt: string }[]; text: string[]; video?: string }> = {
+const steps: Record<string, { photos: { src: string; alt: string }[]; text: string[]; video?: string }> = {
   dubai: {
-    label: 'Step 1 - Dubai, UAE',
     photos: [{ src: '/istyle-store.webp', alt: 'iStyle Apple Premium Reseller storefront' }],
     text: [story.dubai],
   },
   beirut: {
-    label: 'Step 2 - Beirut, Lebanon',
     photos: [{ src: `${WIKI}/Beirut_skyline,_Beirut,_Lebanon.jpg?width=1200`, alt: 'Beirut skyline, Lebanon' }],
     text: [story.beirut],
   },
   cork: {
-    label: 'Step 3 - Cork, Ireland',
     photos: [{ src: '/apple-cork-ireland.webp', alt: 'Apple office floor in Cork, Ireland' }],
     text: [story.cork],
   },
   beirutAgain: {
-    label: 'Step 4 - Beirut, Lebanon (Again)',
     photos: [{ src: `${WIKI}/Port_of_Beirut_explosion_aftermath_4_August_2020.jpg?width=1200`, alt: 'Aftermath of the Beirut port explosion, August 2020' }],
     text: [story.beirutAgain],
     video: 'https://www.youtube.com/watch?v=wlk_NLJO3lM',
   },
   serbia: {
-    label: 'Step 5 - Serbia',
     photos: [{ src: `${WIKI}/Petrovaradin_Fortress,_Novi_Sad,_Serbia_14.09.2016.jpg?width=1200`, alt: 'Petrovaradin Fortress overlooking Novi Sad, Serbia' }],
     text: [story.serbia],
   },
   thessaloniki: {
-    label: 'Step 6 - Thessaloniki, Greece',
     photos: [
       { src: '/thessaloniki-black-pearl.webp', alt: 'The Black Pearl pirate ship at the Thessaloniki harbor' },
       { src: '/teleperformance-greece.webp', alt: 'Teleperformance Greece office' },
@@ -85,7 +79,7 @@ const step = steps[id];
   {step && (
     <>
       <div class="photos">{step.photos.map((photo) => <img {...photo} loading="lazy" />)}</div>
-      <h3>{step.label}</h3>
+      <h3>{chapterHeadings[id]}</h3>
       {step.text.map((text) => <p set:html={text} />)}
       {step.video && (
         <a class="video" href={step.video} target="_blank" rel="noopener noreferrer">
@@ -132,7 +126,7 @@ const step = steps[id];
           <g class="compass" transform="translate(22 246)"><circle r="13"/><path d="M0-19L3.2-3.2 0 0-3.2-3.2zM0 19L3.2 3.2 0 0-3.2 3.2zM-19 0L-3.2-3.2 0 0-3.2 3.2zM19 0L3.2-3.2 0 0 3.2 3.2z"/><text y="-22" text-anchor="middle">N</text></g>
         </svg>
       </div>
-      <h3>The Next Leg</h3>
+      <h3>{chapterHeadings[id]}</h3>
       <p set:html={story.nextLeg} />
       <blockquote set:html={story.motto} />
     </>
@@ -140,7 +134,7 @@ const step = steps[id];
 
   {id === 'why' && (
     <>
-      <h3>Why Back to Lebanon?</h3>
+      <h3>{chapterHeadings[id]}</h3>
       <MendingFlag class="page-flag" />
       <p class="lead" set:html={story.whyBack} />
       <p class="lead" set:html={story.whyBackLesson} />
@@ -159,7 +153,7 @@ const step = steps[id];
       </ul>
       <p set:html={story.whyBackClosing} />
       <div class="home">
-        <p><strong>And really, it comes down to this: it's home.</strong></p>
+        <p><strong>After all those roads, it comes down to this: it's home.</strong></p>
         <p>Nowhere else will ever replace it. That's why I'm back.</p>
       </div>
     </>
@@ -184,7 +178,7 @@ const step = steps[id];
           ))}
         </svg>
       </div>
-      <h3>Help Me Build On This</h3>
+      <h3>{chapterHeadings[id]}</h3>
       <p class="lead" set:html={story.support} />
       <div class="actions">
         <a href="https://fundrazr.com/XeroLinux?ref=ab_01724zJlu5f01724zJlu5f" target="_blank" rel="noopener noreferrer">Support on Fundrazr</a>
@@ -196,7 +190,7 @@ const step = steps[id];
   {id === 'thanks' && (
     <>
       <div class="plate"><img src="/logo.png" alt="" loading="lazy" /></div>
-      <h3>Thank You!</h3>
+      <h3>{chapterHeadings[id]}</h3>
       <p class="lead" set:html={story.thanks} />
       <p class="continued">To be continued...</p>
     </>

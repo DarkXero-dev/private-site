@@ -1,5 +1,6 @@
 ---
 import StoryPage from './StoryPage.astro';
+import { parts } from '../data/story';
 
 // Reading order after the cover; pairs (0,1), (2,3)... are the spreads.
 const pages = [
@@ -20,29 +21,6 @@ const sheets = Array.from({ length: pages.length / 2 - 1 }, (_, i) => ({
 // On phones and upright tablets every page, plus the contents, gets its own sheet.
 const spares = pages.length - sheets.length;
 
-const contents = [
-  {
-    heading: 'The Journey',
-    chapters: [
-      { mark: 'I', label: 'Dubai, UAE', page: 2 },
-      { mark: 'II', label: 'Beirut, Lebanon', page: 3 },
-      { mark: 'III', label: 'Cork, Ireland', page: 4 },
-      { mark: 'IV', label: 'Beirut, Lebanon (Again)', page: 5 },
-      { mark: 'V', label: 'Serbia', page: 6 },
-      { mark: 'VI', label: 'Thessaloniki, Greece', page: 7 },
-    ],
-  },
-  {
-    heading: "What's Next",
-    chapters: [
-      { mark: 'VII', label: 'The Next Leg', page: 8 },
-      { mark: 'VIII', label: 'Why Back to Lebanon?', page: 9 },
-      { mark: 'IX', label: 'Help Me Build On This', page: 11 },
-      { mark: 'X', label: 'Thank You!', page: 12 },
-    ],
-  },
-];
-
 // Circuit traces for one side of the chip, repeated around the cover medallion.
 const traces = [
   { d: 'M0-78V-172', x: 0, y: -172 },
@@ -57,14 +35,14 @@ const traces = [
   <div class="book" data-at="0">
     <nav class="contents" aria-label="Chapters">
       <h3>Contents</h3>
-      {contents.map(({ heading, chapters }) => (
+      {parts.map(({ heading, chapters }) => (
         <>
           <h4>{heading}</h4>
           <ol style={`flex-grow:${chapters.length}`}>
-            {chapters.map(({ mark, label, page }) => (
+            {chapters.map(({ id, mark, title }) => (
               <li>
-                <button type="button" data-page={page}>
-                  <span class="mark">{mark}</span><span>{label}</span><i></i><span class="number">{page}</span>
+                <button type="button" data-page={pages.indexOf(id) + 1}>
+                  <span class="mark">{mark}</span><span>{title}</span><i></i><span class="number">{pages.indexOf(id) + 1}</span>
                 </button>
               </li>
             ))}
