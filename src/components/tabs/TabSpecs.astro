@@ -1,11 +1,11 @@
 ---
 // Tech specs — StationXero rig
 const mainSpecs = [
-  { label: 'GPU', value: 'AMD RX 7800XT' },
-  { label: 'CPU', value: 'AMD Ryzen 9 5950X' },
-  { label: 'OS', value: 'XeroLinux + Windows 11' },
-  { label: 'DE/Session', value: 'KDE Plasma Wayland' },
-  { label: 'Memory', value: '32GB DDR4 @ 3200Mt/s' },
+  { label: 'GPU', value: 'AMD RX 7800XT', tint: '248, 113, 113', icon: 'M2 5v15M2 7h19a1 1 0 011 1v8a1 1 0 01-1 1H2M6 17v3h8v-3M8 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5M16 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5' },
+  { label: 'CPU', value: 'AMD Ryzen 9 5950X', tint: '251, 191, 36', icon: 'M6 5h12a1 1 0 011 1v12a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3' },
+  { label: 'OS', value: 'XeroLinux + Windows 11', tint: '52, 211, 153', icon: 'M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zM7 9l3 3-3 3M12.5 15H17' },
+  { label: 'DE/Session', value: 'KDE Plasma Wayland', tint: '56, 189, 248', icon: 'M3 4h18a1 1 0 011 1v11a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1zM8 21h8M12 17v4M2 8h20' },
+  { label: 'Memory', value: '32GB DDR4 @ 3200Mt/s', tint: '232, 121, 249', icon: 'M3 6h18a1 1 0 011 1v2a2 2 0 000 4v4H2v-4a2 2 0 000-4V7a1 1 0 011-1zM7 9.5v4M12 9.5v4M17 9.5v4M6 17v2M10 17v2M14 17v2M18 17v2' },
 ];
 ---
 
@@ -47,8 +47,11 @@ const mainSpecs = [
 
       <div class="flex flex-wrap gap-3">
         {mainSpecs.map((spec) => (
-          <div class="spec-row flex-col items-start gap-0.5">
-            <span class="spec-label">{spec.label}</span>
+          <div class="spec-row spec-tint flex-col gap-1" style={`--tint: ${spec.tint}`}>
+            <span class="spec-label">
+              <svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={spec.icon}/></svg>
+              {spec.label}
+            </span>
             <span class="text-xs text-[var(--color-text-primary)]">{spec.value}</span>
           </div>
         ))}
@@ -96,6 +99,20 @@ const mainSpecs = [
 </div>
 
 <style>
+  .spec-tint {
+    background: rgba(var(--tint), 0.06);
+    border-color: rgba(var(--tint), 0.16);
+  }
+  .spec-tint .spec-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(var(--tint), 0.65);
+  }
+  .spec-label svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
   .rig-card::before {
     content: '';
     position: absolute;
