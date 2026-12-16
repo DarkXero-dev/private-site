@@ -2,6 +2,15 @@
 // Content mirrors public/Stefan-Chaanine-Resume.pdf and its ATS version: update all three together
 const summary = 'In-store sales executive with several years selling Apple products in Beirut and Dubai. Comfortable advising customers on devices and closing sales face to face. Recently worked in customer care. Fluent in English and French, native Arabic speaker.';
 
+const details = [
+  { text: 'Beit-Mery, Lebanon', icon: 'M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z' },
+  { text: 'steve.chaanine@gmail.com', href: 'mailto:steve.chaanine@gmail.com', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
+  { text: 'Ready to relocate', icon: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z' },
+  { text: 'EU Citizen (Greek passport)', icon: 'M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM15 10a3 3 0 11-6 0 3 3 0 016 0zM9 17h6' },
+  { text: 'Work authorization: EU', icon: 'M4 7h16a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2' },
+  { text: 'No permit needed', icon: 'M21 12a9 9 0 11-18 0 9 9 0 0118 0zM8.5 12l2.5 2.5 4.5-5' },
+];
+
 const experience = [
   {
     title: 'Sales Experience',
@@ -103,7 +112,7 @@ const skills = [
   <div class="info-card overflow-hidden">
     <div class="h-20 sm:h-24 bg-[radial-gradient(ellipse_at_top_left,var(--color-accent-dim),transparent_60%),radial-gradient(ellipse_at_bottom_right,var(--color-accent-dim),transparent_60%)] bg-[var(--color-bg-card)]"></div>
     <div class="px-5 sm:px-6 pb-5 sm:pb-6 -mt-12 sm:-mt-14">
-      <div class="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-4 border-[var(--color-bg-card)] shadow-lg shadow-black/40">
+      <div class="shrink-0 -ml-1 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-4 border-[var(--color-bg-card)] shadow-lg shadow-black/40">
         <img src="/stefan-avatar.jpg" alt="Stefan Chaanine" class="w-full h-full object-cover" loading="lazy" />
       </div>
       <div class="min-w-0 mt-3">
@@ -112,25 +121,16 @@ const skills = [
         </h3>
         <p class="text-sm text-[var(--color-accent)] mt-0.5">Sales Executive, Apple Products</p>
       </div>
-    <div class="flex flex-wrap gap-2 mt-4">
-      <a href="mailto:steve.chaanine@gmail.com"
-         class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full hover:border-[var(--color-border-accent)] hover:text-[var(--color-accent)] transition-colors">
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        steve.chaanine@gmail.com
-      </a>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full">
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        Lebanon
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-accent)] border border-[var(--color-border-accent)] bg-[var(--color-accent-dim)] rounded-full">
-        EU Citizen (Greek passport)
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full">
-        Work authorization: EU, no permit needed
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-full">
-        Ready to relocate
-      </span>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-x-6 gap-y-3 mt-4 pt-4 border-t border-[var(--color-border)] text-xs text-[var(--color-text-secondary)]">
+      {details.map(({ text, href, icon }) => {
+        const Tag = href ? 'a' : 'span';
+        return (
+          <Tag href={href} class:list={['flex items-center gap-2 text-left', href && 'hover:text-[var(--color-accent)] transition-colors']}>
+            <svg class="w-4 h-4 shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={icon}/></svg>
+            {text}
+          </Tag>
+        );
+      })}
     </div>
     </div>
   </div>
