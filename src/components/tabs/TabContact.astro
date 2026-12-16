@@ -1,25 +1,46 @@
 ---
-// Contact tab — info card + status/weather terminal
+// Contact tab: info card + status/weather terminal
+const email = 'info@techxero.com';
+const topics = ['Tech question', 'Collaboration', 'Just saying hello'];
 ---
 
-<div class="max-w-4xl mx-auto flex flex-col gap-6 h-full justify-center">
+<div class="max-w-4xl mx-auto flex flex-col gap-6 h-full justify-center-safe">
   <h2 class="font-[family-name:var(--font-heading)] text-lg text-[var(--color-accent)] shrink-0">Contact</h2>
 
   <div class="info-card p-5 space-y-5 shrink-0">
-    <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-      Want to get in touch? Whether it's about tech, a collaboration, or just to say hello &mdash;
-      feel free to reach out.
-    </p>
+    <div class="rounded-xl border border-[var(--color-border-accent)] bg-[linear-gradient(120deg,var(--color-accent-dim),transparent_70%)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-[var(--color-accent-light)] bg-[var(--color-accent-dim)] border border-[var(--color-border-accent)]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-left text-xs text-[var(--color-text-secondary)]">Want to get in touch? Drop me a line.</p>
+          <p id="contact-email" class="text-left font-[family-name:var(--font-mono)] text-base sm:text-lg text-[var(--color-text-primary)] break-all">{email}</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button type="button" id="copy-email"
+                  class="flex-1 sm:flex-none min-w-24 px-4 py-2 text-sm text-[var(--color-text-secondary)] border border-[var(--color-border-accent)] rounded-lg hover:text-[var(--color-accent-light)] hover:bg-[var(--color-accent-dim)] transition-colors">
+            <span aria-live="polite">Copy</span>
+          </button>
+          <a href={`mailto:${email}`}
+             class="flex-1 sm:flex-none text-center whitespace-nowrap px-4 py-2 text-sm font-medium text-white bg-[var(--color-accent-dark)] border border-transparent rounded-lg hover:bg-[var(--color-accent)] transition-colors">
+            Write to me
+          </a>
+        </div>
+      </div>
 
-    <a href="mailto:info@techxero.com"
-       class="inline-flex items-center gap-2.5 px-5 py-2.5 text-sm font-medium text-white bg-[var(--color-accent)] rounded-lg hover:bg-[var(--color-accent-light)] transition-colors">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-      </svg>
-      info@techxero.com
-    </a>
-
-    <div class="h-px bg-[var(--color-border)]"></div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[var(--color-text-secondary)] mr-1">What's it about?</span>
+        {topics.map((topic) => (
+          <a href={`mailto:${email}?subject=${encodeURIComponent(topic)}`}
+             class="px-3 py-1.5 text-[var(--color-text-secondary)] border border-[var(--color-border-accent)] rounded-full hover:text-[var(--color-accent-light)] hover:bg-[var(--color-accent-dim)] transition-colors">
+            {topic}
+          </a>
+        ))}
+      </div>
+    </div>
 
     <div class="space-y-3">
       <h3 class="font-[family-name:var(--font-heading)] text-xs text-[var(--color-text-muted)] uppercase tracking-widest">Find me elsewhere</h3>
@@ -163,6 +184,23 @@
 </style>
 
 <script>
+  const copyButton = document.getElementById('copy-email')!;
+  const copyLabel = copyButton.querySelector('span')!;
+  const emailText = document.getElementById('contact-email')!;
+  let copyReset: number | undefined;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(emailText.textContent!.trim());
+      copyLabel.textContent = 'Copied!';
+    } catch {
+      // Clipboard API is unavailable over plain http (LAN dev host): select the address instead
+      window.getSelection()?.selectAllChildren(emailText);
+      copyLabel.textContent = 'Selected';
+    }
+    window.clearTimeout(copyReset);
+    copyReset = window.setTimeout(() => { copyLabel.textContent = 'Copy'; }, 2000);
+  });
+
   // Live clock — stays -- until timezone resolved from weather data
   const clockEl = document.getElementById('live-clock');
   window._clockInterval = null;
