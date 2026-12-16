@@ -1,4 +1,5 @@
 ---
+import MendingFlag from '../MendingFlag.astro';
 import StoryBook from '../StoryBook.astro';
 import { story, silverLinings } from '../../data/story';
 ---
@@ -131,7 +132,7 @@ import { story, silverLinings } from '../../data/story';
           <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBack} />
           <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBackLesson} />
         </div>
-        <canvas data-flag="/lebanon-flag.webp" class="flag shrink-0" aria-hidden="true"></canvas>
+        <MendingFlag class="flow-flag shrink-0" />
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-6 gap-3 lg:[&>:last-child]:col-span-2 xl:[&>*]:col-span-2 xl:[&>:nth-child(n+4)]:col-span-3">
@@ -149,7 +150,7 @@ import { story, silverLinings } from '../../data/story';
       <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed" set:html={story.whyBackClosing} />
 
       <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1 flex items-center gap-4">
-        <canvas data-flag="/lebanon-flag-intact.webp" class="flag flag-small shrink-0" aria-hidden="true"></canvas>
+        <canvas data-flag="/lebanon-flag-intact.webp" class="flag-small shrink-0" aria-hidden="true"></canvas>
         <div>
           <p class="text-base font-medium text-[var(--color-text-primary)]">And really, it comes down to this: it's home.</p>
           <p class="text-sm text-[var(--color-text-secondary)]">Nowhere else will ever replace it. That's why I'm back.</p>
@@ -193,7 +194,11 @@ import { story, silverLinings } from '../../data/story';
 </div>
 
 <style>
-  .flag {
+  .story-flow :global(.flow-flag) {
+    width: 200px;
+    font-size: .7rem;
+  }
+  .story-flow :global(.flow-flag canvas) {
     width: 200px;
     height: 160px;
   }
@@ -210,6 +215,8 @@ import { story, silverLinings } from '../../data/story';
     precision highp float;
     varying vec2 uv;
     uniform sampler2D cloth;
+    uniform sampler2D mended;
+    uniform float mend;
     uniform vec2 phase;
     uniform float tall;
     float wave(float u) {
@@ -219,16 +226,27 @@ import { story, silverLinings } from '../../data/story';
       float v = (uv.y * tall - 11.0 - wave(uv.x)) / 133.0;
       if (v < 0.0 || v > 1.0) discard;
       vec4 c = texture2D(cloth, vec2(uv.x, v));
+      // The mended cloth's alpha says how late each spot heals; 0.25 is cloth that survived.
+      vec4 whole = texture2D(mended, vec2(uv.x, v));
+      float late = (whole.a - 0.25) / 0.75;
+      // Burns and dirt clear first, then new cloth grows in from the edges.
+      float grown = max(mend - 0.25, 0.0) / 0.75 * 1.2;
+      float healed = late < 0.01 ? smoothstep(0.0, 0.5, mend) : smoothstep(late, late + 0.2, grown);
+      c = mix(c, vec4(whole.rgb, 1.0), healed);
+      c *= smoothstep(0.0, 0.01, min(v, 1.0 - v));
       float slope = (wave(uv.x + 0.01) - wave(uv.x)) / 0.7;
       c.rgb *= 1.0 - clamp(slope * 0.5, 0.0, 0.55);
       c.rgb = mix(c.rgb, vec3(1.0, 0.957, 0.882) * c.a, clamp(-slope * 0.16, 0.0, 0.18));
       gl_FragColor = c;
     }`;
 
+  const TORN_SECONDS = 2.5;
+  const MENDING_SECONDS = 9;
+
   function waveFlag(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl');
     if (!gl) return;
-    const cloth = new Image();
+    const mending = canvas.closest('.mending-flag');
 
     const program = gl.createProgram()!;
     for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -246,10 +264,14 @@ import { story, silverLinings } from '../../data/story';
     gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
     const phase = gl.getUniformLocation(program, 'phase');
     const tall = gl.getUniformLocation(program, 'tall');
+    const mend = gl.getUniformLocation(program, 'mend');
+    gl.uniform1i(gl.getUniformLocation(program, 'mended'), 1);
 
     let time = 0;
     let before = 0;
     let frame = 0;
+    let age = 0;
+    let shut = 0;
 
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
@@ -260,7 +282,12 @@ import { story, silverLinings } from '../../data/story';
       const step = Math.min(now - before, 50) / 1000;
       before = now;
       // Pages of the book that aren't open are inert; their flag holds still until they are.
-      if (!w || (!resized && canvas.closest('[inert]'))) return;
+      // Once the page is well out of sight the flag is torn again, ready for the next visit.
+      shut = canvas.closest('[inert]') ? shut + step : 0;
+      const reset = shut > 3 && age > 0;
+      if (!w || (shut && !resized && !reset)) return;
+      if (reset) age = 0;
+      else if (!shut) age += step;
       if (resized) {
         canvas.width = w;
         canvas.height = h;
@@ -269,22 +296,34 @@ import { story, silverLinings } from '../../data/story';
       }
       time += step;
       gl.uniform2f(phase, (4.6 * time) % (2 * Math.PI), (7.3 * time - 1) % (2 * Math.PI));
+      if (mending) {
+        const healed = Math.min(Math.max((age - TORN_SECONDS) / MENDING_SECONDS, 0), 1);
+        gl.uniform1f(mend, healed);
+        mending.classList.toggle('mended', healed > 0.55);
+      }
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
-    cloth.onload = () => {
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const load = async (src: string, unit: number) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, unit === 0);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cloth);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    };
+    const textures = [load(canvas.dataset.flag!, 0)];
+    if (mending) textures.push(load(canvas.dataset.mended!, 1));
+    Promise.all(textures).then(() => {
       new IntersectionObserver(([entry]) => {
         cancelAnimationFrame(frame);
         if (entry.isIntersecting) frame = requestAnimationFrame(loop);
       }).observe(canvas);
-    };
-    cloth.src = canvas.dataset.flag!;
+    });
   }
 
   document.querySelectorAll<HTMLCanvasElement>('canvas[data-flag]').forEach(waveFlag);

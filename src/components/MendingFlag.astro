@@ -1,0 +1,31 @@
+---
+interface Props {
+  class?: string;
+}
+---
+
+<figure class:list={['mending-flag', Astro.props.class]}>
+  <div class="stage"><canvas data-flag="/lebanon-flag.webp" data-mended="/lebanon-flag-mended.webp" aria-hidden="true"></canvas></div>
+  <figcaption>
+    <span>Shot full of holes.</span>
+    <span>Still full of life.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .mending-flag { margin: 0; display: flex; flex-direction: column; }
+  .stage { flex: 1; min-height: 0; display: grid; place-items: center; }
+  figcaption {
+    display: grid;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 1.25em;
+    line-height: 1.5;
+    color: var(--color-accent-light);
+  }
+  /* The old words are gone before the new ones show, so they never overlap. */
+  span { grid-area: 1 / 1; transition: opacity 1.5s ease-in-out 1.25s; }
+  span:last-child { opacity: 0; transition-delay: 0s; }
+  .mended span { opacity: 0; transition-delay: 0s; }
+  .mended span:last-child { opacity: 1; transition-delay: 1.25s; }
+</style>

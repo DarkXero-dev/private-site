@@ -1,4 +1,5 @@
 ---
+import MendingFlag from './MendingFlag.astro';
 import { CEDAR_PATH, story, silverLinings } from '../data/story';
 
 interface Props {
@@ -140,7 +141,7 @@ const step = steps[id];
   {id === 'why' && (
     <>
       <h3>Why Back to Lebanon?</h3>
-      <div class="flag-stage"><canvas data-flag="/lebanon-flag.webp" aria-hidden="true"></canvas></div>
+      <MendingFlag class="page-flag" />
       <p class="lead" set:html={story.whyBack} />
       <p class="lead" set:html={story.whyBackLesson} />
     </>
@@ -319,8 +320,9 @@ const step = steps[id];
     color: var(--color-text-primary);
   }
 
-  .flag-stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
-  .flag-stage canvas { width: min(92cqw, 118cqh); aspect-ratio: 5 / 4; }
+  .page :global(.page-flag) { flex: 1; min-height: 0; }
+  .page :global(.page-flag .stage) { container-type: size; }
+  .page :global(.page-flag canvas) { width: min(92cqw, 118cqh); aspect-ratio: 5 / 4; }
 
   .linings { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .45em; margin: 0; padding: 0; list-style: none; }
   .linings li {
