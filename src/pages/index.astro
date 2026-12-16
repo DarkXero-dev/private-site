@@ -31,7 +31,7 @@ const tabs = [
     <div class="flex-1 flex flex-col min-w-0 md:min-h-0 md:border-l border-[var(--color-border)]">
 
       <!-- Tab bar -->
-      <nav class="flex flex-wrap md:flex-nowrap md:overflow-x-auto items-center border-b border-[var(--color-border)] px-4 shrink-0" style="background:rgba(21,24,40,0.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 16px rgba(0,0,0,0.3)">
+      <nav class="top-nav flex flex-wrap md:flex-nowrap md:overflow-x-auto items-center border-b border-[var(--color-border)] px-4 shrink-0">
         {tabs.map((tab, i) => (
           <button
             class={`tab-btn ${i === 0 ? 'active' : ''} ${tab.desktopOnly ? 'desktop-only-tab' : ''}`}

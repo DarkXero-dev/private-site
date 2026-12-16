@@ -1,5 +1,32 @@
 ---
 // My Story tab — personal narrative
+const silverLinings = [
+  {
+    title: 'Bad Internet?',
+    text: 'Less time stuck behind the PC, more time outside touching grass, exercising and actually living.',
+    icon: 'M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01',
+  },
+  {
+    title: 'No power?',
+    text: "We've got a generator for the necessities, so the important stuff stays on. The rest can wait, and you quickly learn how little you really need.",
+    icon: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z',
+  },
+  {
+    title: 'Fewer conveniences?',
+    text: "Modern society made us rely way too much on technology. Some of it is useful, sure, but we can live without most of it. There's a whole world of nature out there that makes you feel healthier and more alive.",
+    icon: 'M12 22v-7M12 15l-7 0 4-5H6l6-8 6 8h-3l4 5z',
+  },
+  {
+    title: 'War?',
+    text: "I know, this one's not easy to explain. But I consider myself blessed to have family abroad, so if things get bad, I have somewhere to go and lay low until it all blows over.",
+    icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  },
+  {
+    title: 'No job?',
+    text: "Okay, this one's harder to spin. No half-full glass here, it's just not ideal. But it's not forever either. With enough effort, I'll land one in due time.",
+    icon: 'M4 7h16a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2',
+  },
+];
 ---
 
 <div class="max-w-4xl mx-auto space-y-8">
@@ -12,8 +39,9 @@
       <strong class="text-[var(--color-text-primary)]">Dubai</strong>,
       <strong class="text-[var(--color-text-primary)]">Lebanon</strong>,
       <strong class="text-[var(--color-text-primary)]">Ireland</strong>,
-      <strong class="text-[var(--color-text-primary)]">Serbia</strong>, and now
-      <strong class="text-[var(--color-text-primary)]">Greece</strong> - through collapses, close calls, and
+      <strong class="text-[var(--color-text-primary)]">Serbia</strong>,
+      <strong class="text-[var(--color-text-primary)]">Thessaloniki, Greece</strong>, and now back to
+      <strong class="text-[var(--color-text-primary)]">Lebanon</strong> - through collapses, close calls, and
       more restarts than I can count. This is that journey so far, and the next chapter is still being
       written.
     </p>
@@ -143,7 +171,7 @@
         <strong class="text-[var(--color-text-primary)]">Teleperformance</strong>, one of the world's largest
         customer experience and BPO companies, landed me in
         <strong class="text-[var(--color-text-primary)]">Thessaloniki, Greece</strong>, and I got my own
-        rented apartment here - first real foothold in ages. New city, new country, new page.
+        rented apartment there - first real foothold in ages. New city, new country, new page.
       </p>
       <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
         The job chapter is now closed. It didn't work out, but it taught me something I needed to learn the
@@ -171,6 +199,51 @@
       <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed italic">
         Do or do not. There is no try.
       </p>
+    </div>
+  </div>
+
+  <!-- Why Back to Lebanon -->
+  <div class="space-y-3">
+    <h3 class="font-[family-name:var(--font-heading)] text-sm text-[var(--color-accent)] uppercase tracking-widest">
+      Why Back to Lebanon?
+    </h3>
+    <div class="info-card p-5 space-y-5 hyphens-auto">
+      <div class="flex flex-col-reverse sm:flex-row items-center gap-6">
+        <div class="flex-1 space-y-5">
+          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            I've tried to settle in a few corners of the world by now, and it always ends the same way. No matter
+            how hard I try to build a life away from home, I always come back.
+          </p>
+          <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            Lebanon has its problems, and I won't pretend otherwise. But living with them taught me something:
+            <strong class="text-[var(--color-text-primary)]">there's some good hiding in almost every bad situation</strong>,
+            if you bother to look for it.
+          </p>
+        </div>
+        <canvas id="lebanon-flag" class="flag shrink-0" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-6 gap-3 lg:[&>:last-child]:col-span-2 xl:[&>*]:col-span-2 xl:[&>:nth-child(n+4)]:col-span-3">
+        {silverLinings.map(({ title, text, icon }) => (
+          <div class="rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-dim)] p-4 space-y-2">
+            <h4 class="flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]">
+              <svg class="w-4 h-4 shrink-0 text-[var(--color-accent-light)]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
+              {title}
+            </h4>
+            <p class="text-xs text-[var(--color-text-secondary)] leading-relaxed">{text}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+        I could go on, but you get the idea. I'm done staring at the empty half of the glass. The bad stuff is
+        still there, I just don't give it all my attention anymore, and life hurts a lot less that way.
+      </p>
+
+      <div class="border-l-2 border-[var(--color-accent)] pl-4 py-1">
+        <p class="text-base font-medium text-[var(--color-text-primary)]">And really, it comes down to this: it's home.</p>
+        <p class="text-sm text-[var(--color-text-secondary)]">Nowhere else will ever replace it. That's why I'm back.</p>
+      </div>
     </div>
   </div>
 
@@ -217,3 +290,68 @@
   </div>
 
 </div>
+
+<style>
+  .flag {
+    width: 200px;
+    height: 160px;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('lebanon-flag') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const cloth = new Image();
+
+  const TOP = 11;
+  const CLOTH_W = 200;
+  const CLOTH_H = 133;
+
+  function draw(ms: number) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.round(canvas.clientWidth * dpr);
+    const h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    ctx.clearRect(0, 0, w, h);
+
+    const t = ms / 1000;
+    const cols = Math.min(Math.round(CLOTH_W * dpr), w);
+    const wave = (u: number) =>
+      (0.3 + 0.7 * u) * (7 * Math.sin(8.5 * u - 4.6 * t) + 2.2 * Math.sin(17 * u - 7.3 * t + 1)) + 5 * u * u;
+
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < cols; i++) {
+      const u = i / cols;
+      ctx.drawImage(cloth, u * cloth.width, 0, cloth.width / cols, cloth.height,
+        i, (TOP + wave(u)) * dpr, 1, CLOTH_H * dpr);
+    }
+
+    // source-atop keeps the fold shading off the holes and torn edges
+    ctx.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < cols; i++) {
+      const u = i / cols;
+      const slope = (wave(u + 0.01) - wave(u)) / 0.01 / 70;
+      ctx.fillStyle = slope > 0
+        ? `rgba(0, 0, 0, ${Math.min(slope * 0.5, 0.55)})`
+        : `rgba(255, 244, 225, ${Math.min(-slope * 0.16, 0.18)})`;
+      ctx.fillRect(i, 0, 1, h);
+    }
+  }
+
+  let frame = 0;
+  const loop = (ms: number) => {
+    draw(ms);
+    frame = requestAnimationFrame(loop);
+  };
+
+  cloth.onload = () => {
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(loop);
+    }).observe(canvas);
+  };
+  cloth.src = '/lebanon-flag.webp';
+</script>
